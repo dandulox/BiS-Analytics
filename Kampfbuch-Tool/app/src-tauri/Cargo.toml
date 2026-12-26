@@ -1,0 +1,20 @@
+[package]
+name = "kampfbuch-app"
+version = "0.1.0"
+edition = "2021"
+description = "Kampfbuch als Desktop-Fenster neben WoW (Tauri)"
+
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+kampfbuch = { path = "../.." }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

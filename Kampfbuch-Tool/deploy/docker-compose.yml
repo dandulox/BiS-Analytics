@@ -1,0 +1,33 @@
+# Auf dem vServer: Ordner Kampfbuch-Tool hochladen, dann im Ordner deploy:
+#   cp .env.beispiel .env   (Werte eintragen)
+#   docker compose up -d --build
+services:
+  kampfbuch:
+    build: ..
+    restart: unless-stopped
+    environment:
+      KAMPFBUCH_TOKEN: ${KAMPFBUCH_TOKEN:?KAMPFBUCH_TOKEN in .env setzen}
+      KAMPFBUCH_ANSICHT: ${KAMPFBUCH_ANSICHT:-}
+    volumes:
+      - kampfbuch-daten:/daten
+    # kein "ports:" – nur Caddy ist von außen erreichbar
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN in .env setzen}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-daten:/data
+      - caddy-config:/config
+    depends_on:
+      - kampfbuch
+
+volumes:
+  kampfbuch-daten:
+  caddy-daten:
+  caddy-config:

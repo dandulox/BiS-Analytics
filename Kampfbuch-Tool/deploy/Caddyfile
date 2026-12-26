@@ -1,0 +1,8 @@
+# Caddy holt das HTTPS-Zertifikat für {$DOMAIN} automatisch (Let's Encrypt).
+{$DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 32MB
+	}
+	reverse_proxy kampfbuch:8080
+}

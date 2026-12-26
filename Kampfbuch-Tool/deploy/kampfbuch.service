@@ -1,0 +1,21 @@
+# Alternative ohne Docker (systemd). Binary nach /usr/local/bin/kampfbuch-server kopieren,
+# Token in /etc/kampfbuch.env (KAMPFBUCH_TOKEN=...), dann:
+#   systemctl enable --now kampfbuch
+# HTTPS davor z. B. mit Caddy:  caddy reverse-proxy --from deine.domain --to 127.0.0.1:8080
+[Unit]
+Description=Kampfbuch Web-Version
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/kampfbuch.env
+Environment=KAMPFBUCH_BIND=127.0.0.1 KAMPFBUCH_PORT=8080 KAMPFBUCH_DATEN=/var/lib/kampfbuch
+DynamicUser=yes
+StateDirectory=kampfbuch
+ExecStart=/usr/local/bin/kampfbuch-server
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

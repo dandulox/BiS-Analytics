@@ -1,0 +1,3 @@
+# Eigene Proc-Zauber-IDs (eine pro Zeile), falls kampfbuch sie nicht selbst als Proc erkennt.
+# Beispiel:
+# 20007   # Heiliger Zorn (Kreuzfahrer)

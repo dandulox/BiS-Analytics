@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiS Analytics</title>
+<style>
+:root{
+  --bg:#07090d;--bg2:#0c1018;--card:#111722cc;--card2:#151c29;--row:#ffffff06;--hover:#ffffff0d;--line:#ffffff12;--line2:#ffffff1f;
+  --text:#e8ecf3;--muted:#8a94a6;--dim:#5d6676;
+  --gold:#ffc861;--gold2:#ff9f43;--good:#3ee07f;--bad:#ff5d5d;--blue:#5ab0ff;--violet:#b48cff;--cyan:#3fd6d0;
+  --r:14px;--shadow:0 10px 30px -12px #000c,0 0 0 1px var(--line);
+}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--text);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{background:var(--bg);min-height:100vh;
+  background-image:radial-gradient(1200px 600px at 8% -10%,#ff9f4318,transparent 60%),radial-gradient(1000px 700px at 100% 0%,#5ab0ff12,transparent 60%),radial-gradient(900px 600px at 50% 110%,#b48cff0e,transparent 60%);
+  background-attachment:fixed}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;padding:14px 32px;background:#07090dcc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:34px;height:34px;filter:drop-shadow(0 0 10px #ff9f4366)}
+.brand b{display:block;font-size:19px;letter-spacing:.3px;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-top:-2px}
+nav{display:flex;gap:4px;padding:4px;background:#ffffff08;border:1px solid var(--line);border-radius:999px;overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;padding:7px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.15s}
+nav button:hover{color:var(--text);background:#ffffff0a}
+nav button.on{color:#1a1205;background:linear-gradient(135deg,var(--gold),var(--gold2));font-weight:600;box-shadow:0 4px 14px -4px #ff9f4399}
+nav button .cnt{font-size:10.5px;margin-left:5px;padding:1px 6px;border-radius:99px;background:#0003}
+.doll{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.dpaper{display:grid;grid-template-columns:52px 220px 52px;grid-template-rows:auto auto;gap:8px 12px;padding:14px;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#1e283d,#0a0e16 75%);border:1px solid var(--line);flex:none}
+.dcol{display:flex;flex-direction:column;gap:7px}
+.dmid{position:relative;overflow:hidden;border-radius:10px;min-height:400px}
+.dfig{position:absolute;height:700px;width:auto;left:calc(110px - 700px*4/3*0.485);top:calc(392px - 700px*0.81);filter:drop-shadow(0 12px 18px #000c)}
+.dnofig{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.dbot{grid-column:1/-1;display:flex;justify-content:center;gap:10px;padding-top:4px}
+.ds{position:relative;width:52px;height:52px;padding:0;border-radius:8px;border:2px solid #3a4359;background:#0b0f17;cursor:pointer;overflow:visible;box-shadow:inset 0 0 0 1px #000}
+.ds img{width:100%;height:100%;border-radius:6px;display:block}
+.ds .ph{display:grid;place-items:center;width:100%;height:100%;color:#566079;font-size:11px;font-weight:700;text-transform:uppercase}
+.ds.up{border-color:#2fbf5f;box-shadow:0 0 10px #2fbf5f66}
+.ds.on{border-color:var(--gold);box-shadow:0 0 0 2px #ffc86155,0 0 14px #ffc86166}
+.ds.off{opacity:.55;cursor:default}
+.ds .bd{position:absolute;right:-8px;bottom:-7px;background:#1fa85a;color:#fff;font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:999px;border:1px solid #0b0f17;white-space:nowrap}
+.dlist{flex:1;min-width:300px}
+.dh{font-size:15px;margin:2px 0 10px}
+.ur{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#ffffff05;margin-bottom:7px}
+.ur img,.ur .ph{width:40px;height:40px;border-radius:7px;flex:none;border:1px solid #3a4359;display:grid;place-items:center;color:#566079}
+.ut{flex:1;min-width:0}.un{font-weight:600}.us{font-size:12.5px;color:var(--muted);margin-top:2px}
+.uv{text-align:right;min-width:110px}.uv b{font-size:16px;margin-right:3px}
+.ubar{height:5px;border-radius:3px;background:#ffffff12;margin-top:4px;overflow:hidden}.ubar div{height:100%;background:linear-gradient(90deg,#1fa85a,var(--good))}
+#charBtn{--cc:var(--gold);margin-left:auto;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 18%,transparent),#ffffff06);color:var(--text);border:1px solid color-mix(in srgb,var(--cc) 45%,var(--line));border-radius:999px;padding:3px 14px 3px 3px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+#charBtn:hover{box-shadow:0 0 18px color-mix(in srgb,var(--cc) 35%,transparent);border-color:var(--cc)}
+#charBtn img,.cav{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#0b0f17;border:2px solid var(--cc)}
+.cav{display:inline-grid;place-items:center;font-weight:800;color:var(--cc)}
+#charBtn b{font-weight:700}
+#charBtn .lv{font-size:11px;color:var(--muted)}
+#charBtn:not([style*="none"])+#status{margin-left:0}
+/* Charakterauswahl im Stil des Anmeldebildschirms */
+#charWin{--cc:#ffc861;position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#04060a;color:#e8ecf4}
+#charWin.open{display:block;animation:cwFade .25s ease-out}
+@keyframes cwFade{from{opacity:0}to{opacity:1}}
+@keyframes cwIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes cwFog{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+#charWin .bg{position:absolute;inset:0;background:radial-gradient(ellipse 30% 38% at var(--cx) 90%,color-mix(in srgb,var(--cc) 30%,transparent),transparent 70%),radial-gradient(ellipse at 40% 20%,#1b2640,#05070c 70%);transition:background .4s}
+#charWin .fog{position:absolute;left:-10%;right:-10%;bottom:0;height:45%;background:radial-gradient(ellipse at 30% 100%,#9fb4ff14,transparent 60%),radial-gradient(ellipse at 70% 100%,#ffffff0d,transparent 55%);animation:cwFog 9s ease-in-out infinite alternate;pointer-events:none}
+#charWin{--cx:calc(38vw + (62vw - 380px)/2)}
+#charWin .stage{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#charWin .fig{position:absolute;height:146vh;width:auto;top:-30vh;left:calc(var(--cx) - 146vh*4/3*0.485);filter:drop-shadow(0 30px 40px #000c);animation:cwFig .45s ease-out both}
+@keyframes cwFig{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+#charWin .floor{position:absolute;left:calc(var(--cx) - 190px);width:380px;top:calc(88vh - 26px);bottom:auto;height:40px;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--cc) 45%,transparent),transparent 70%);filter:blur(6px);pointer-events:none}
+#charWin .vig{position:absolute;inset:0;background:linear-gradient(90deg,#04060acc 0%,#04060a66 32%,transparent 45%),radial-gradient(ellipse at 55% 50%,transparent 45%,#000b 100%);pointer-events:none}
+#charWin .cwHero{position:absolute;left:48px;top:50%;transform:translateY(-50%);width:min(600px,36vw);animation:cwInC .35s ease-out both}
+@keyframes cwInC{from{opacity:0;transform:translateY(calc(-50% + 16px))}to{opacity:1;transform:translateY(-50%)}}
+#charWin .cwHero .nm{font-size:58px;line-height:1;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#fff7df,#ffd27a 55%,#b9832a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #000)}
+#charWin .cwHero .cl{margin-top:8px;font-size:17px;font-weight:700;color:var(--cc);text-shadow:0 2px 8px #000}
+#charWin .cwHero .gd{margin-top:4px;font-size:15px;color:#7fe08f;text-shadow:0 2px 8px #000}
+#charWin .cwHero .zn{margin-top:2px;font-size:13px;color:#aab3c5}
+#charWin .kpis2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+#charWin .kp{background:linear-gradient(180deg,#0e1424e6,#080b14e6);border:1px solid #ffffff17;border-top:2px solid color-mix(in srgb,var(--cc) 60%,transparent);border-radius:12px;padding:10px 12px;backdrop-filter:blur(4px)}
+#charWin .kp .v{font-size:22px;font-weight:800;color:#fff}
+#charWin .kp .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#93a0b8;margin-top:2px}
+#charWin .kp.wide{grid-column:span 2}
+#charWin .kp .v a{color:#fff;text-decoration:none}
+#charWin .side{position:absolute;top:0;right:0;bottom:0;width:380px;display:flex;flex-direction:column;background:linear-gradient(90deg,#05070b00,#05070bd9 18%,#05070bf2);padding:28px 24px 24px 40px}
+#charWin .side h3{margin:0 0 4px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#c9a65a}
+#charWin .realm{font-size:12px;color:#7f8aa1;margin-bottom:14px}
+#charWin .list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+#charWin .row{--rc:#ffc861;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid #ffffff10;background:linear-gradient(90deg,#ffffff08,#ffffff03);transition:.15s;animation:cwIn .3s ease-out both;text-align:left;color:inherit;font:inherit}
+#charWin .row:hover{border-color:color-mix(in srgb,var(--rc) 50%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 14%,transparent),#ffffff05)}
+#charWin .row.on{border-color:#e9c46a;background:linear-gradient(90deg,#e9c46a2e,#e9c46a0a);box-shadow:inset 3px 0 0 #e9c46a,0 0 20px #e9c46a1f}
+#charWin .row img,#charWin .row .cav{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--rc);background:#0b0f17;flex:none}
+#charWin .row .t{display:flex;flex-direction:column;min-width:0}
+#charWin .row .n{font-size:16px;font-weight:700;color:#fff}
+#charWin .row .d{font-size:12px;color:var(--rc)}
+#charWin .row .z{font-size:11.5px;color:#7f8aa1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#charWin .row .last{margin-left:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#e9c46a}
+#charWin .auto{display:flex;align-items:center;gap:10px;margin:14px 0 12px;cursor:pointer;font-size:13px;color:#c3cad8;background:none;border:0;padding:0;font-family:inherit;text-align:left}
+#charWin .auto .sw{width:34px;height:18px;border-radius:9px;background:#ffffff1f;position:relative;transition:.15s;flex:none}
+#charWin .auto .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#cfd6e4;transition:.15s}
+#charWin .auto.on .sw{background:#e9c46a}#charWin .auto.on .sw::after{left:18px;background:#1a1206}
+#charWin .go{width:100%;padding:14px;border-radius:10px;border:1px solid #f3d27a;font:inherit;font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff3cf;cursor:pointer;background:linear-gradient(180deg,#b3261e,#6e110d);box-shadow:inset 0 1px 0 #ffffff40,0 6px 20px #0009,0 0 24px #b3261e55;text-shadow:0 2px 4px #000}
+#charWin .go:hover{filter:brightness(1.15)}
+#charWin .sec{display:flex;gap:8px;margin-top:10px}
+#charWin .sec a,#charWin .sec button{flex:1;text-align:center;padding:9px;border-radius:9px;border:1px solid #ffffff22;background:#ffffff0a;color:#d7deea;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+#charWin .sec a:hover,#charWin .sec button:hover{border-color:#e9c46a}
+#charWin .hint{font-size:11px;color:#6d7890;margin-top:10px}
+@media (max-width:900px){#charWin .stage{right:0;opacity:.35}#charWin .floor{display:none}#charWin .side{width:auto;left:0;top:auto;height:58%;padding:18px 16px;background:linear-gradient(180deg,#05070b00,#05070bf2 12%)}#charWin .cwHero{left:16px;right:16px;top:20px;bottom:auto;transform:none;width:auto;animation:cwIn .35s ease-out both}#charWin{--cx:50vw}#charWin .fig{height:110vh;top:-22vh;left:calc(50vw - 110vh*4/3*0.485);opacity:.45}#charWin .cwHero .nm{font-size:36px}#charWin .kpis2{grid-template-columns:repeat(2,1fr)}}
+#status{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;white-space:nowrap;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#ffffff06}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.dot.live{background:var(--good);box-shadow:0 0 0 0 #3ee07f88;animation:pulse 2s infinite}
+.dot.fight{background:var(--gold2);box-shadow:0 0 0 0 #ff9f4388;animation:pulse 1s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #0000}100%{box-shadow:0 0 0 0 #0000}}
+main{padding:26px 32px 40px;max-width:2560px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s12{grid-column:1/-1}
+.card{background:linear-gradient(180deg,#151c2bdd,#0f141ecc);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;min-width:0;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,#ffffff26,transparent)}
+.card h3{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h3 .sub{text-transform:none;letter-spacing:0;font-weight:400;color:var(--dim);font-size:12.5px}
+.card h3 .right{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400}
+.hero{background:linear-gradient(135deg,#2a1d0dcc,#141a27dd 45%,#0f141ecc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{padding:14px 16px;border-radius:12px;background:#ffffff06;border:1px solid var(--line)}
+.kpi .v{font-size:26px;font-weight:650;letter-spacing:-.5px;line-height:1.1}
+.kpi .v small{font-size:13px;color:var(--muted);font-weight:400;margin-left:3px}
+.kpi .k{color:var(--muted);font-size:11.5px;margin-top:5px;text-transform:uppercase;letter-spacing:.8px}
+.kpi.big .v{font-size:38px;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+select,.btn{background:#ffffff0a;color:var(--text);border:1px solid var(--line2);padding:7px 12px;font:inherit;font-size:13px;border-radius:10px;cursor:pointer}
+select option{background:#151c29}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;padding:5px 10px;cursor:pointer}
+.seg button.on{background:#ffffff14;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.rgrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+.rside{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto;padding:12px}
+@media (max-width:900px){.rgrid{grid-template-columns:1fr}.rside{position:static;max-height:240px}}
+.chip{--cc:var(--gold);display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:#ffffff05;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;user-select:none}
+.chip:hover{border-color:var(--cc);color:var(--text)}
+.chip.on{border-color:var(--cc);color:var(--text);background:color-mix(in srgb,var(--cc) 16%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--cc) 30%,transparent)}
+.chip b{min-width:18px;height:18px;border-radius:9px;background:var(--cc);color:#111;font-size:11px;display:grid;place-items:center}
+.btn{background:#ffffff08;border:1px solid var(--line2);color:var(--text);font:inherit;font-size:12.5px;padding:6px 12px;border-radius:10px;cursor:pointer}
+.btn:hover{background:#ffffff14}
+main table{width:100%;border-collapse:collapse;font-size:13px}
+main th{color:var(--muted);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;text-align:right;padding:8px 8px;border-bottom:1px solid var(--line2);cursor:pointer;white-space:nowrap;position:sticky;top:0;background:#131a27}
+main th:first-child,main td:first-child{text-align:left}
+main td{padding:6px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #ffffff07}
+main tbody tr:hover td{background:var(--hover)}
+tr.click{cursor:pointer}
+main tr.open td{background:#ff9f430d}
+.muted{color:var(--muted)}.dim{color:var(--dim)}.good{color:var(--good)}.bad{color:var(--bad)}.gold{color:var(--gold)}
+.hbar{display:grid;grid-template-columns:minmax(120px,210px) 1fr minmax(80px,auto);gap:12px;align-items:center;margin:7px 0}
+.hbar .t{height:9px;background:#ffffff0a;border-radius:99px;overflow:hidden}
+.hbar .f{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold));box-shadow:0 0 12px -2px currentColor;transition:width .4s}
+.hbar .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbar .n{text-align:right;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.scroll{overflow:auto}
+.scroll.tall{max-height:640px}
+svg text{fill:var(--muted);font-size:11px;font-family:inherit}
+.empty{color:var(--muted);padding:40px 10px;text-align:center}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);vertical-align:middle;letter-spacing:.3px}
+.tag.boss{border:0;color:#160d00;background:linear-gradient(135deg,#ff6b6b,var(--gold2));font-weight:700}
+.tag.elite{border:0;color:#120d00;background:linear-gradient(135deg,var(--gold),#ffe6a8);font-weight:700}
+.tag.zone{border-color:#5ab0ff55;color:var(--blue)}
+a.wh{color:var(--text);text-decoration:none}a.wh:hover{color:var(--gold)}
+a.wh img,a.wh ins{vertical-align:middle}
+code{background:#ffffff10;padding:1px 6px;border-radius:5px;font-size:12px}
+p.note{color:var(--dim);font-size:12.5px;margin:14px 0 0}
+/* Kampfverlauf */
+.chart{position:relative;width:100%;user-select:none}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:#0b0f17f2;border:1px solid var(--line2);border-radius:10px;padding:8px 11px;font-size:12px;white-space:nowrap;box-shadow:0 8px 24px #000a;display:none;z-index:3}
+.chart .tip b{color:var(--gold)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend .lg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:2px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);opacity:.45;transition:opacity .15s}
+.legend .lg.on{opacity:1;background:#ffffff08}.legend .lg.fix{cursor:default}.legend .lg:not(.fix):hover{opacity:.85}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.flist{display:flex;flex-direction:column;gap:8px;max-height:1100px;overflow:auto;padding-right:4px}
+.fitem{padding:12px 14px;border-radius:12px;background:#ffffff06;border:1px solid var(--line);cursor:pointer;transition:.15s}
+.fitem:hover{background:#ffffff0c;border-color:var(--line2)}
+.fitem.on{border-color:#ffc86188;background:linear-gradient(135deg,#ffc86114,#ffffff06);box-shadow:0 0 0 1px #ffc86133 inset}
+.fitem .t1{display:flex;gap:8px;align-items:center;font-weight:600}
+.fitem .t1 span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fitem .t2{display:flex;gap:14px;color:var(--muted);font-size:12px;margin-top:4px}
+.fitem .t2 b{color:var(--text);font-weight:600}
+@media (max-width:1700px){.s3{grid-column:span 4}.s5,.s7{grid-column:span 6}.s9{grid-column:span 8}}
+@media (max-width:1250px){.s2,.s3,.s4,.s5,.s6,.s7,.s8,.s9{grid-column:1/-1}main{padding:18px 16px}header{padding:12px 16px;flex-wrap:wrap;gap:12px}#status{margin-left:0}}
+@media (max-width:600px){.hbar{grid-template-columns:100px 1fr 70px}.kpi .v{font-size:20px}}
+/* Kompaktmodus (?kompakt=1, Desktop-App neben WoW): nur Übersicht, eine Spalte */
+body.kompakt{font-size:12.5px}
+body.kompakt header{padding:8px 12px;gap:10px}body.kompakt .brand svg{width:24px;height:24px}body.kompakt .brand b{font-size:15px}body.kompakt .brand small{display:none}
+body.kompakt nav{display:none}body.kompakt main{padding:10px 12px}
+body.kompakt .grid{gap:10px}body.kompakt .grid>*{grid-column:1/-1}
+body.kompakt .card{padding:12px 14px}
+body.kompakt .kpis{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+body.kompakt .kpi{padding:8px 10px}body.kompakt .kpi .v{font-size:18px}body.kompakt .kpi.big .v{font-size:24px}
+body.kompakt .hbar{grid-template-columns:110px 1fr 80px;margin:5px 0}
+body.kompakt .hide-k{display:none}
+/* BiS-Liste */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
+.bp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#ffffff05}
+.bh{font-weight:700;color:var(--gold);margin-bottom:6px}
+.br{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.br .rk{width:18px;text-align:right;color:var(--dim);font-size:12px;padding-top:2px}
+.br .un{font-weight:500}.br .un a.wh{color:var(--q)}.br.top .un{font-weight:700}.br .uv{min-width:64px}.br .uv b{font-size:13.5px}
+.tag.have{border-color:#3ee07f66;color:var(--good)}
+:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:#ffffff2b transparent}
+.fitem .t2{gap:10px;white-space:nowrap}.fitem .t2 .sz{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rgrid{grid-template-columns:310px minmax(0,1fr)}@media (max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+body .tag.win{border-color:#3ee07f66;color:var(--good)}body .tag.wipe{border-color:#ff6b6b66;color:var(--bad)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 4px 0;font-size:13px}.rh span{color:var(--muted);font-size:12px;white-space:nowrap}.rh:first-child{margin-top:0}
+#cmp{position:fixed;z-index:2147483647;pointer-events:none;display:none;max-width:340px;background:#0b0f17f7;border:1px solid #d9a441aa;border-radius:8px;padding:8px 11px;font-size:12.5px;box-shadow:0 8px 24px #000a}#cmp .ch{display:flex;gap:14px;justify-content:space-between;align-items:baseline}#cmp .ch>b{white-space:nowrap;font-size:14px}#cmp .cn{color:var(--text);font-weight:600}#cmp .cg{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin-top:5px}#cmp .cg b{text-align:right}#cmp .bad{color:#ff6b6b}
+.dneu{display:grid;grid-template-columns:376px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"p l" "b b";gap:16px;align-items:start}.dneu .dpaper{grid-area:p}.dneu .dlist{grid-area:l;min-width:0}.dneu .dbis{grid-area:b}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:8px}.ugrid .ur{margin:0}.ugrid>.empty{grid-column:1/-1}
+.dbis{min-width:0;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#ffffff05}.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 16px;margin:4px 0}
+.ugrid .un>.dim:first-child{display:block;font-size:12px;font-weight:400}.ugrid .un>a.wh:first-of-type .iconsmall{display:none}.ugrid .uv{min-width:92px}
+.dbis .br:only-of-type .rk{display:none}.dbis .bh+.br:last-child .rk{display:none}.kz{grid-template-columns:auto 1fr!important}
+@media (max-width:1300px){.dneu{grid-template-areas:"p l" "b l"}}
+@media (max-width:1000px){.dneu{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "b" "l"}.dneu .dpaper{justify-self:center}}
+.dbis h4{margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}.dbis .note{margin:0 0 6px}.dbis .bp{padding:8px 11px 7px}.dbis .bh{font-size:12px;margin-bottom:0}.dbis .br{border-top:0;padding:3px 0}.dbis .br .rk{width:12px}.dbis .ut{min-width:0;flex:1}
+.kombi{margin:6px 0 12px;padding:10px 12px;border:1px solid #d9a44155;border-radius:12px;background:#d9a4410d}.kz{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:3px 0;font-size:13px}.kz a.wh{color:var(--q);font-weight:600}.ks{margin-top:7px;font-size:13px}.ks .us{margin-top:2px}#cmp .cs{margin-top:5px;line-height:1.35}
+#upd{margin:14px auto 0;max-width:900px;padding:10px 16px;border:1px solid #3ee07f66;border-radius:12px;background:#3ee07f14;text-align:center}#upd.fehler{border-color:#ff6b6b66;background:#ff6b6b14}
+.fitem .t3{margin-top:4px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fitem .t3 b{color:var(--text)}
+.fitem .t1 .tag{white-space:nowrap;flex:none}
+body.kompakt .hbar{grid-template-columns:104px 1fr 132px;gap:8px}
+.flist{max-height:none;overflow:visible;padding:0}
+@media (max-width:480px){.bgrid{grid-template-columns:1fr}.dpaper{grid-template-columns:52px minmax(0,1fr) 52px}}
+</style>
+<script>const whTooltips={colorLinks:false,iconizeLinks:true,renameLinks:false,iconSize:"small"};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js" async></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc861"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs><path d="M16 2c2 5 8 7 8 14a8 8 0 0 1-16 0c0-3 1.5-5 3-6.5 0 2.5 1.2 4 2.8 4.5C12.5 9 14 5 16 2z" fill="url(#lg)"/><path d="M16 15c1.2 2.2 3.5 3 3.5 6a3.5 3.5 0 0 1-7 0c0-1.6.8-2.6 1.5-3.2.2 1 .8 1.6 1.4 1.8-.3-1.8-.1-3.3.6-4.6z" fill="#fff6dd"/></svg>
+    <div><b>BiS Analytics</b><small>Kampf &amp; Ausrüstung</small></div>
+  </div>
+  <nav id="tabs"></nav>
+  <button id="charBtn" title="Charakter wählen" style="display:none"></button>
+  <span id="status"><span class="dot"></span>verbinde …</span>
+</header>
+<main id="main"><div class="empty">Lade …</div></main>
+<script>
+"use strict";
+const KOMPAKT=new URLSearchParams(location.search).has("kompakt");
+let J=null, charSel=localGet("char")||"";
+// Mehrere Charaktere: oben im JSON der zuletzt gespielte, die übrigen unter "andere"
+function pickChar(j){
+  const L=j&&j.charaktere||[];
+  if(!charSel||!L.length)return j;
+  const e=L.find(c=>c.schluessel===charSel);
+  if(!e||e.aktiv||!j.andere||!j.andere[charSel])return j;
+  return Object.assign({},j.andere[charSel],{charaktere:L,laeuft:false});
+}
+// Klassenfarben (Blizzard-Standard), Schlüssel: Addon-Kürzel oder deutscher Name aus dem Arsenal
+const CLASS_C={DRUID:"#FF7C0A",ROGUE:"#FFF468",HUNTER:"#AAD372",WARRIOR:"#C69B6D",PALADIN:"#F48CBA",SHAMAN:"#0070DD",PRIEST:"#FFFFFF",MAGE:"#3FC7EB",WARLOCK:"#8788EE"};
+const CLASS_DE={druide:"DRUID",druidin:"DRUID",schurke:"ROGUE",schurkin:"ROGUE",jäger:"HUNTER",jägerin:"HUNTER",krieger:"WARRIOR",kriegerin:"WARRIOR",paladin:"PALADIN",schamane:"SHAMAN",schamanin:"SHAMAN",priester:"PRIEST",priesterin:"PRIEST",magier:"MAGE",magierin:"MAGE",hexenmeister:"WARLOCK",hexenmeisterin:"WARLOCK"};
+const classOf=c=>{const k=c.klasse||CLASS_DE[String((c.arsenal||{}).klasse||"").toLowerCase()];return CLASS_C[k]||"#ffc861"};
+const avatarOf=c=>c.arsenal&&c.arsenal.avatar?`<img src="${esc(c.arsenal.avatar)}" alt="">`:`<span class="cav">${esc((c.name||"?").slice(0,1))}</span>`;
+function charMenu(){
+  const btn=document.getElementById("charBtn");if(!btn)return;
+  const L=(J&&J.charaktere)||[];
+  if(L.length<1){btn.style.display="none";return}
+  btn.style.display="";
+  const act=L.find(c=>c.aktiv)||L[0];
+  const cur=L.find(c=>c.schluessel===charSel)||act;
+  btn.style.setProperty("--cc",classOf(cur));
+  const lv=cur.level||(cur.arsenal||{}).level;
+  const h=`${avatarOf(cur)}<b>${esc(cur.name)}</b>${lv?`<span class="lv">Lv ${lv}</span>`:""}${charSel?"":'<span class="lv">· auto</span>'}<span class="dim">▾</span>`;
+  if(btn.dataset.h!==h){btn.innerHTML=h;btn.dataset.h=h}
+  btn.onclick=()=>openCharWin();
+}
+let cwPrev=null;
+function openCharWin(){
+  const L=(J&&J.charaktere)||[];
+  if(!L.length)return;
+  let w=document.getElementById("charWin");
+  if(!w){w=document.createElement("div");w.id="charWin";document.body.appendChild(w)}
+  const sorted=[...L].sort((x,y)=>(y.aktiv-x.aktiv)||String(y.zuletzt||"").localeCompare(String(x.zuletzt||"")));
+  const act=L.find(c=>c.aktiv)||sorted[0];
+  if(!cwPrev||!L.some(c=>c.schluessel===cwPrev))cwPrev=(L.find(c=>c.schluessel===charSel)||act).schluessel;
+  const realm=(act.schluessel||"").split("-").slice(1).join(" · ");
+  const when=z=>z?String(z).slice(5,16).replace(/^(\d\d)-(\d\d)/,"$2.$1."):"";
+  const pick=k=>{charSel=k;localSet("char",charSel);fightSel=null;specSel=null;dollSel=null;D=pickChar(J);w.classList.remove("open");charMenu();draw()};
+  const render=()=>{
+    const c=L.find(x=>x.schluessel===cwPrev)||act, a=c.arsenal||{}, k=c.kennzahlen||{}, cc=classOf(c);
+    w.style.setProperty("--cc",cc);
+    const lv=c.level||a.level;
+    const tiles=[
+      [fmt(k.dps),"Ø DPS"],[k.besterKampfDps?fmt(k.besterKampfDps):"–","Bester Kampf (DPS)"],
+      [fmt(k.kaempfe),"Kämpfe"+(k.eliteKaempfe?` · ${fmt(k.eliteKaempfe)} Elite`:"")],[zeit(k.dauer),"Kampfzeit"],
+      [k.kritQuote!=null?pct(k.kritQuote):"–","Krit-Quote"],[k.groessterTreffer?fmt0(k.groessterTreffer):"–","Größter Treffer"],
+      [k.topFaehigkeit?sp(k.topId,k.topFaehigkeit):"–","Stärkste Fähigkeit"+(k.topAnteil?` · ${pct(k.topAnteil)}`:""),"wide"],
+    ];
+    if(a.gegenstandsstufe)tiles.splice(6,0,[fmt(a.gegenstandsstufe),"Gegenstandsstufe"]);
+    w.innerHTML=`<div class="bg"></div><div class="stage">${a.bild?`<img class="fig" src="${esc(a.bild)}" alt="">`:""}</div><div class="floor"></div><div class="fog"></div><div class="vig"></div>
+      <div class="cwHero" key="${esc(c.schluessel)}">
+        <div class="nm">${esc(c.name)}</div>
+        <div class="cl">${esc([lv?"Stufe "+lv:"",a.volk,a.klasse||c.klasse].filter(Boolean).join(" · "))}</div>
+        ${a.gilde?`<div class="gd">&lt;${esc(a.gilde)}&gt;${a.fraktion?` <span style="color:#aab3c5">· ${esc(a.fraktion)}</span>`:""}</div>`:""}
+        ${k.zone?`<div class="zn">Zuletzt in ${esc(k.zone)}${c.zuletzt?" · "+esc(when(c.zuletzt)):""}</div>`:""}
+        <div class="kpis2">${tiles.map(t=>`<div class="kp${t[2]?" "+t[2]:""}"><div class="v">${t[0]}</div><div class="k">${t[1]}</div></div>`).join("")}</div>
+      </div>
+      <div class="side">
+        <h3>Charakterauswahl</h3><div class="realm">${esc(realm||"WoW Forever")}</div>
+        <div class="list">${sorted.map((x,i)=>`<button class="row${x.schluessel===cwPrev?" on":""}" style="--rc:${classOf(x)};animation-delay:${i*50}ms" data-k="${esc(x.schluessel)}">
+          ${avatarOf(x)}<span class="t"><span class="n">${esc(x.name)}</span><span class="d">${esc([x.level||(x.arsenal||{}).level?"Stufe "+(x.level||(x.arsenal||{}).level):"",(x.arsenal||{}).klasse||x.klasse].filter(Boolean).join(" "))}</span>
+          <span class="z">${esc((x.kennzahlen||{}).zone||"")}${(x.kennzahlen||{}).dps?" · "+fmt(x.kennzahlen.dps)+" DPS":""}</span></span>${x.aktiv?'<span class="last">zuletzt</span>':""}</button>`).join("")}</div>
+        <button class="auto${charSel?"":" on"}"><span class="sw"></span>Immer den zuletzt gespielten zeigen</button>
+        <button class="go">Auswählen</button>
+        <div class="sec">${c.arsenalUrl?`<a href="${esc(c.arsenalUrl)}" target="_blank" rel="noopener">Arsenal ↗</a>`:""}<button class="close">Zurück</button></div>
+        <div class="hint">↑ ↓ wechseln · Enter auswählen · Esc zurück</div>
+      </div>`;
+    w.querySelectorAll(".row").forEach(r=>{r.onclick=()=>{cwPrev=r.dataset.k;render()};r.ondblclick=()=>pick(r.dataset.k)});
+    w.querySelector(".go").onclick=()=>pick(cwPrev===act.schluessel&&!charSel?"":cwPrev);
+    w.querySelector(".auto").onclick=()=>pick(charSel?"":act.schluessel);
+    w.querySelector(".close").onclick=()=>w.classList.remove("open");
+  };
+  w.onkeydown=null;
+  w._nav=e=>{
+    if(!w.classList.contains("open"))return;
+    const i=sorted.findIndex(x=>x.schluessel===cwPrev);
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();cwPrev=sorted[(i+(e.key==="ArrowDown"?1:sorted.length-1))%sorted.length].schluessel;render()}
+    else if(e.key==="Enter"){e.preventDefault();pick(cwPrev===act.schluessel&&!charSel?"":cwPrev)}
+  };
+  render();
+  w.classList.add("open");
+}
+document.addEventListener("keydown",e=>{const w=document.getElementById("charWin");if(w&&w._nav)w._nav(e)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const w=document.getElementById("charWin");if(w)w.classList.remove("open")}});
+let D=null, tab=localGet("seite")==="bis"?"bis":"kampf", fightSel=null, nur=localGet("nur")||"alle", specSel=null, dollSel=null, bisSel=localGet("bis")||"";
+let glatt=+(localGet("glatt")||5);
+// sichtbare Linien im Kampfverlauf (Klick auf die Legende schaltet um)
+const SER_DEF={gruppe:0,erlitten:0,gegner:1,procs:0,treffer:1,tode:0,auren:1};
+let SER={...SER_DEF,dps:1,zuviel:0,heilung:1};try{Object.assign(SER,JSON.parse(localGet("serien")||"{}"))}catch(e){}
+function localGet(k){try{return localStorage.getItem("kb."+k)}catch(e){return null}}
+function localSet(k,v){try{localStorage.setItem("kb."+k,v)}catch(e){}}
+const fmt=n=>n==null?"–":Number(n).toLocaleString("de-DE",{maximumFractionDigits:1});
+const fmt0=n=>n==null?"–":Number(n).toLocaleString("de-DE",{maximumFractionDigits:0});
+const fmt2=n=>n==null?"–":Number(n).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=n=>n==null?"–":(n*100).toLocaleString("de-DE",{maximumFractionDigits:1})+" %";
+const kurz=n=>n==null?"–":Math.abs(n)>=1e6?fmt(n/1e6)+" Mio":Math.abs(n)>=1e4?fmt(n/1e3)+" k":fmt0(n);
+const zeit=s=>{s=Math.round(s||0);return s>=60?Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" min":s+" s"};
+const uhr=s=>String(s||"").slice(11,16);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short=n=>String(n||"").replace(/-.*$/,"");
+// Wowhead-Links (Icon + Tooltip). Forever-eigene Zauber (sehr hohe IDs) kennt Wowhead nicht -> nur Text.
+const WH_DOMAIN="de.forever";
+const sp=(id,name)=>(id&&id>0&&id<2000000000)?`<a class="wh" href="https://www.wowhead.com/forever/de/spell=${id}" data-wowhead="spell=${id}&domain=${WH_DOMAIN}" target="_blank" rel="noopener">${esc(name)}</a>`:esc(name);
+const it=(id,name)=>id?`<a class="wh" href="https://www.wowhead.com/forever/de/item=${id}" data-wowhead="item=${id}&domain=${WH_DOMAIN}" target="_blank" rel="noopener">${esc(name||("Gegenstand "+id))}</a>`:esc(name||"");
+function whRefresh(){try{if(window.$WowheadPower)window.$WowheadPower.refreshLinks()}catch(e){}}
+
+const card=(title,body,cls="s12",right="")=>`<section class="card ${cls}">${title?`<h3>${title}${right?`<span class="right">${right}</span>`:""}</h3>`:""}${body}</section>`;
+const badge=k=>k.boss?`<span class="tag boss">BOSS</span>`:k.elite?`<span class="tag elite">ELITE</span>`:"";
+const foeName=k=>k.boss||k.gegner?.name||(k.ziele||[])[0]||"Kampf";
+function kpis(list){return `<div class="kpis">${list.map(([v,k,c])=>`<div class="kpi ${c||""}"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("")}</div>`}
+function hbars(rows,max){
+  if(!rows.length)return `<div class="empty">Keine Daten.</div>`;
+  max=max||Math.max(1,...rows.map(r=>r.v));
+  return rows.map(r=>`<div class="hbar"><div class="l" title="${esc(r.l)}">${r.h||esc(r.l)}</div><div class="t"><div class="f" style="width:${Math.max(0.5,r.v/max*100)}%;${r.c?`background:${r.c};color:${r.c}`:"color:var(--gold2)"}"></div></div><div class="n">${r.t}</div></div>`).join("");
+}
+const PROC_C="linear-gradient(90deg,#2f7dff,var(--blue))", ME_C="linear-gradient(90deg,var(--gold2),var(--gold))";
+
+/* ---------- Kampfverlauf ---------- */
+const CH={};let chN=0;
+function chart(v,dauer,h,heil){
+  if(!v||!v.ich)return `<div class="empty">Für diesen Kampf gibt es keinen Verlauf.</div>`;
+  const id="c"+(++chN);heil=!!(heil&&v.heilung);CH[id]={v,dauer,heil,h:h||(KOMPAKT?170:340)};
+  const has=k=>v[k]&&v[k].some(x=>x>0);
+  const sw=(k,inner)=>`<button class="lg${SER[k]?" on":""}" data-ser="${k}" title="ein-/ausblenden">${inner}</button>`;
+  const hasM=re=>(v.marken||[]).some(m=>re.test(m.art));
+  return `<div class="chart" data-c="${id}"></div><div class="legend"><span class="lg on fix"><i style="background:var(--${heil?"good":"gold"})"></i>${heil?"Deine Heilung (HPS)":"Dein DPS"}</span>${heil&&has("zuviel")?sw("zuviel",`<i style="background:#9fe8bd"></i>mit Überheilung`):""}${heil&&has("ich")?sw("dps",`<i style="background:var(--gold)"></i>Dein DPS`):""}${!heil&&has("heilung")?sw("heilung",`<i style="background:var(--good)"></i>Deine Heilung`):""}${v.gegner?sw("gegner",`<i style="background:var(--violet)"></i>Leben ${esc(short(v.gegner.name))}`):""}${has("gruppe")?sw("gruppe",`<i style="background:var(--blue)"></i>Gruppe`):""}${has("erlitten")?sw("erlitten",`<i style="background:var(--bad)"></i>erlitten/s`):""}${hasM(/^(krit|treffer)$/)?sw("treffer",`<span class="gold">★</span> größte Treffer`):""}${hasM(/^proc$/)?sw("procs",`<span style="color:var(--blue)">◆</span> Procs`):""}${hasM(/^tod$/)?sw("tode",`✝ Tode`):""}${hasM(/^(buff|proc)$/)?sw("auren",`▤ Auren`):""}<span style="margin-left:auto" class="hide-k">Glättung <span class="seg" data-glatt>${[1,3,5,10].map(s=>`<button class="${s===glatt?"on":""}" data-s="${s}">${s} s</button>`).join("")}</span></span></div>`;
+}
+function smooth(a,k){const o=new Array(a.length);let s=0;for(let i=0;i<a.length;i++){s+=a[i];if(i>=k)s-=a[i-k];o[i]=s/Math.min(k,i+1)}return o}
+function auraRows(v,dauer){
+  const rows=new Map();
+  for(const m of v.marken||[]){
+    if(!/^(buff|proc)(Ende)?$/.test(m.art))continue;
+    const proc=m.art.startsWith("proc"), key=m.name;
+    if(!rows.has(key))rows.set(key,{name:m.name,id:m.id,proc,von:m.von,seg:[],open:null,n:0});
+    const r=rows.get(key);r.proc=r.proc||proc;
+    if(!m.art.endsWith("Ende")){if(r.open==null)r.open=m.t;r.n++}
+    else{r.seg.push([r.open??0,m.t]);r.open=null}
+  }
+  const out=[...rows.values()].map(r=>{if(r.open!=null)r.seg.push([r.open,dauer]);r.up=r.seg.reduce((s,[a,b])=>s+Math.max(0,b-a),0);return r});
+  out.sort((a,b)=>(b.proc-a.proc)||(b.up-a.up));
+  return out.slice(0,KOMPAKT?4:12);
+}
+function renderCharts(){
+  document.querySelectorAll(".chart[data-c]").forEach(el=>{
+    const c=CH[el.dataset.c];if(!c)return;
+    const v=c.v, W=Math.max(300,el.clientWidth), H0=c.h;el.dataset.w=el.clientWidth;RO&&RO.observe(el);
+    const n=v.ich.length, T=Math.max(n-1,1);
+    const heil=c.heil, dps=smooth(v.ich,glatt), hl=v.heilung?smooth(v.heilung,glatt):null, ich=heil?hl:dps, voll=heil&&SER.zuviel&&v.zuviel?smooth(v.heilung.map((x,i)=>x+(v.zuviel[i]||0)),glatt):null, neben=heil?(SER.dps?dps:null):(SER.heilung?hl:null), F1=heil?"#3ee07f":"#ffc861", F2=heil?"#22b866":"#ff9f43", grp=SER.gruppe&&v.gruppe?smooth(v.gruppe,glatt):null, tk=SER.erlitten&&v.erlitten?smooth(v.erlitten,glatt):null;
+    const rows=!SER.auren||(KOMPAKT&&W<500)?[]:auraRows(v,c.dauer||T).slice(0,KOMPAKT?3:6);
+    const showHp=SER.gegner&&v.gegner&&v.gegner.hp&&v.gegner.hp.length;
+    const L=56,R=showHp?46:16,TOP=14,B=26, rowH=17, GH=rows.length?rows.length*rowH+14:0, H=H0+GH;
+    const pw=W-L-R, ph=H0-TOP-B;
+    const ymax=Math.max(1,...ich,...(voll||[0]),...(neben||[0]),...(grp||[0]),...(tk||[0]))*1.12;
+    const X=t=>L+t/T*pw, Y=y=>TOP+ph-y/ymax*ph;
+    const path=a=>a.map((y,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(y).toFixed(1)).join("");
+    let g=`<defs><linearGradient id="ga${el.dataset.c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F1}" stop-opacity="${heil?.32:.45}"/><stop offset=".7" stop-color="${F2}" stop-opacity=".08"/><stop offset="1" stop-color="${F2}" stop-opacity="0"/></linearGradient><filter id="gl${el.dataset.c}"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+    for(let k=0;k<=4;k++){const yy=Y(ymax*k/4);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#ffffff${k?"0d":"22"}"/><text x="${L-8}" y="${yy+4}" text-anchor="end">${kurz(ymax*k/4)}</text>`}
+    const step=[5,10,15,30,60,120,300,600].find(s=>T/s<=Math.max(4,pw/90))||900;
+    for(let t=0;t<=T;t+=step)g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${TOP}" y2="${TOP+ph}" stroke="#ffffff08"/><text x="${X(t)}" y="${H0-8}" text-anchor="middle">${t>=60?Math.floor(t/60)+":"+String(t%60).padStart(2,"0"):t+" s"}</text>`;
+    // Bosse als Linien, Tode nur als kleine Marken oben (Namen im Tooltip)
+    let lastBx=-1e9;
+    for(const m of v.marken||[]){
+      if(m.art==="ichTot"){const x=X(m.t);g+=`<line x1="${x}" x2="${x}" y1="${TOP}" y2="${TOP+ph}" stroke="var(--bad)" stroke-dasharray="3 4"/><text x="${x+4}" y="${TOP+11}" style="fill:var(--bad);font-size:11px;font-weight:700">✝ Du</text>`}
+      if(m.art==="tod"&&SER.tode){const x=X(m.t);g+=`<line x1="${x}" x2="${x}" y1="${TOP}" y2="${TOP+6}" stroke="#ffffff70" stroke-width="1.5"><title>${esc(m.name)} stirbt bei ${fmt(m.t)} s</title></line>`}
+      if(m.art==="boss"||m.art==="bossEnde"){const x=X(m.t);g+=`<line x1="${x}" x2="${x}" y1="${TOP}" y2="${TOP+ph}" stroke="var(--violet)" stroke-width="1.2" stroke-opacity=".6"/>`;
+        if(x-lastBx>140){lastBx=x;const t=m.art==="boss"?"▶ "+short(m.name):(m.wert?"✔ besiegt":"✖ Ende");g+=`<text x="${x+5}" y="${TOP+11}" style="fill:var(--violet);font-size:11px">${esc(t.length>26?t.slice(0,25)+"…":t)}</text>`}}
+    }
+    // Leben des Hauptgegners (rechte Achse)
+    if(showHp){
+      const Yh=p=>TOP+ph-p*ph;const hp=v.gegner.hp;
+      let d="";hp.forEach(([t,p],i)=>{d+=(i?`L${X(t).toFixed(1)},${Yh(hp[i-1][1]).toFixed(1)}L`:"M")+X(t).toFixed(1)+","+Yh(p).toFixed(1)});
+      g+=`<path d="${d}" fill="none" stroke="var(--violet)" stroke-width="1.6" stroke-opacity=".7"/>`;
+      for(const p of [0,.5,1])g+=`<text x="${W-R+8}" y="${Yh(p)+4}" style="fill:var(--violet)">${p*100}%</text>`;
+    }
+    if(tk)g+=`<path d="${path(tk)}" fill="none" stroke="var(--bad)" stroke-width="1.3" stroke-opacity=".6" stroke-dasharray="4 4"/>`;
+    if(grp)g+=`<path d="${path(grp)}" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-opacity=".6"/>`;
+    if(voll)g+=`<path d="${path(voll)}" fill="none" stroke="#9fe8bd" stroke-width="1.4" stroke-opacity=".7" stroke-dasharray="4 3"/>`;
+    if(neben)g+=`<path d="${path(neben)}" fill="none" stroke="var(--${heil?"gold":"good"})" stroke-width="1.6" stroke-opacity=".75"/>`;
+    const pi=path(ich);
+    g+=`<path d="${pi}L${X(n-1)},${TOP+ph}L${X(0)},${TOP+ph}Z" fill="url(#ga${el.dataset.c})"/><path d="${pi}" fill="none" stroke="${F2}" stroke-width="6" stroke-opacity=".35" filter="url(#gl${el.dataset.c})"/><path d="${pi}" fill="none" stroke="${heil?"var(--good)":"var(--gold)"}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    // Procs (Rauten am Boden) und größte Treffer (Sterne)
+    const tops=new Set((v.marken||[]).filter(m=>m.art==="krit"||m.art==="treffer").sort((a,b)=>(b.wert||0)-(a.wert||0)).slice(0,5));
+    for(const m of v.marken||[]){
+      if(m.art==="proc"&&SER.procs){const x=X(m.t),y=TOP+ph-7;g+=`<path d="M${x},${y-6}L${x+5},${y}L${x},${y+6}L${x-5},${y}Z" fill="var(--blue)" stroke="#0b0f17"><title>${esc(m.name)} bei ${fmt(m.t)} s</title></path>`}
+      if(SER.treffer&&(!heil||neben)&&tops.has(m)){const i=Math.min(n-1,Math.round(m.t)),x=X(m.t),y=Y(dps[i])-10;g+=`<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--gold);font-size:${m.art==="krit"?15:12}px;filter:drop-shadow(0 0 4px #ff9f43)">★<title>${esc(m.name)}: ${fmt0(m.wert)}${m.art==="krit"?" (Krit)":""} bei ${fmt(m.t)} s</title></text>`}
+    }
+    // Buff-/Proc-Leisten
+    if(rows.length){
+      let y=H0+6;
+      g+=`<text x="${L-8}" y="${y+8}" text-anchor="end" style="fill:var(--dim);font-size:10px">AUREN</text>`;
+      for(const r of rows){
+        const col=r.proc?"var(--blue)":"var(--good)";
+        g+=`<rect x="${L}" y="${y}" width="${pw}" height="${rowH-5}" rx="3" fill="#ffffff05"/>`;
+        for(const [a,b] of r.seg)g+=`<rect x="${X(Math.max(0,a))}" y="${y}" width="${Math.max(2,X(Math.min(T,b))-X(Math.max(0,a)))}" height="${rowH-5}" rx="3" fill="${col}" fill-opacity="${r.proc?.55:.28}"><title>${esc(r.name)}: ${fmt(a)}–${fmt(b)} s</title></rect>`;
+        g+=`<text x="${L+6}" y="${y+9}" style="fill:#e8ecf3cc;font-size:10.5px">${esc(r.name)}${r.proc?" · Proc":""}${r.von&&!r.proc?" · "+esc(short(r.von)):""} · ${pct(Math.min(1,r.up/T))}</text>`;
+        y+=rowH;
+      }
+    }
+    g+=`<line class="xh" x1="0" x2="0" y1="${TOP}" y2="${TOP+ph}" stroke="#ffffff55" style="display:none"/><rect class="ov" x="${L}" y="${TOP}" width="${pw}" height="${ph}" fill="transparent"/>`;
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="tip"></div>`;
+    const ov=el.querySelector(".ov"),xh=el.querySelector(".xh"),tip=el.querySelector(".tip");
+    const hpAt=t=>{const hp=v.gegner?.hp;if(!hp||!hp.length)return null;let p=hp[0][1];for(const [a,b] of hp){if(a>t)break;p=b}return p};
+    ov.onmousemove=e=>{
+      const r=el.getBoundingClientRect(),sx=(e.clientX-r.left)*(W/r.width),t=Math.max(0,Math.min(n-1,Math.round((sx-L)/pw*T)));
+      xh.setAttribute("x1",X(t));xh.setAttribute("x2",X(t));xh.style.display="";
+      const near=(v.marken||[]).filter(m=>Math.abs(m.t-t)<=1&&/proc|krit|treffer|tod|boss/.test(m.art)).slice(0,4);
+      const hp=hpAt(t);
+      tip.innerHTML=`<div class="muted">${t>=60?Math.floor(t/60)+":"+String(t%60).padStart(2,"0"):t+" s"}</div><div>Du: <b>${fmt0(ich[t])}</b> ${heil?"HPS":"DPS"}</div>${voll?`<div style="color:#9fe8bd">mit Überheilung: ${fmt0(voll[t])}</div>`:""}${neben?`<div style="color:var(--${heil?"gold":"good"})">${heil?"Schaden":"Heilung"}: ${fmt0(neben[t])}/s</div>`:""}${grp?`<div style="color:var(--blue)">Gruppe: ${fmt0(grp[t])} DPS</div>`:""}${tk?`<div class="bad">erlitten: ${fmt0(tk[t])}/s</div>`:""}${hp!=null?`<div style="color:var(--violet)">${esc(v.gegner.name)}: ${pct(hp)}</div>`:""}${near.map(m=>`<div class="dim">${m.art==="proc"?"◆":m.art==="tod"?"✝":"★"} ${esc(m.name)}${m.wert&&m.art!=="bossEnde"?" "+fmt0(m.wert):""}</div>`).join("")}`;
+      tip.style.display="block";
+      const px=(X(t)/W)*r.width;tip.style.left=Math.min(px+14,r.width-tip.offsetWidth-4)+"px";tip.style.top="8px";
+    };
+    ov.onmouseleave=()=>{xh.style.display="none";tip.style.display="none"};
+  });
+  document.querySelectorAll(".legend [data-ser]").forEach(b=>b.onclick=()=>{const k=b.dataset.ser;SER[k]=SER[k]?0:1;localSet("serien",JSON.stringify(SER));document.querySelectorAll(`.legend [data-ser="${k}"]`).forEach(x=>x.classList.toggle("on",!!SER[k]));renderCharts()});
+  document.querySelectorAll("[data-glatt] button").forEach(b=>b.onclick=()=>{glatt=+b.dataset.s;localSet("glatt",glatt);document.querySelectorAll("[data-glatt] button").forEach(x=>x.classList.toggle("on",+x.dataset.s===glatt));renderCharts()});
+}
+// neu zeichnen, wenn sich die Breite ändert (Fenster, Kompaktmodus, Seitenleiste)
+let rzT=0;const RO=window.ResizeObserver?new ResizeObserver(es=>{if(es.some(e=>Math.abs(e.target.clientWidth-(+e.target.dataset.w||0))>4)){clearTimeout(rzT);rzT=setTimeout(renderCharts,120)}}):null;
+addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(renderCharts,120)});
+
+
+
+/* ---------- Skillungen ---------- */
+const SPEZ={waffen:"Waffen",furor:"Furor",schutz:"Schutz",heilig:"Heilig",vergeltung:"Vergeltung",tierherrschaft:"Tierherrschaft",treffsicherheit:"Treffsicherheit",ueberleben:"Überleben",meucheln:"Meucheln",kampf:"Kampf",taeuschung:"Täuschung",disziplin:"Disziplin",schatten:"Schatten",elementar:"Elementar",verstaerkung:"Verstärkung",wiederherstellung:"Wiederherstellung",arkan:"Arkan",feuer:"Feuer",frost:"Frost",gebrechen:"Gebrechen",daemonologie:"Dämonologie",zerstoerung:"Zerstörung",gleichgewicht:"Gleichgewicht (Eule)",katze:"Wildheit (Katze)",baer:"Wildheit (Bär)"};
+const EINHEIT={nah:"DPS",fern:"DPS",zauber:"DPS",heil:"HPS",tank:"Tank"};
+const ALT={katze:"plus",baer:"plusTank",wiederherstellung:"plusHeal",gleichgewicht:"plusEule"}; // Funde des alten Addons
+const vors=()=>D.berater?.statPrio?.vorschlaege||{};
+const specs=()=>{const s=vors().suche?.skillungen;
+  if(Array.isArray(s)&&s.length)return s;
+  return (vors().liste||[]).length&&D.berater?.klasse==="DRUID"?Object.keys(ALT).map(k=>({key:k,name:SPEZ[k],einheit:k==="baer"?"Tank":k==="wiederherstellung"?"HPS":"DPS"})):[]};
+const plusOf=(v,key)=>v.spez&&typeof v.spez==="object"?v.spez[key]:v[ALT[key]||"plus"];
+
+/* ---------- Seite Kampf ---------- */
+const fights=()=>{const lk=D.letzterKampf, V={};for(const k of [...(D.raidBosse||[]),...(D.eliteKaempfe||[])])V[k.id]=k;
+  if(nur==="raid")return (D.raidBosse||[]).map(k=>lk&&k.id===lk.id?Object.assign({},k,lk):k);
+  return (D.kaempfe||[]).map(k=>lk&&k.id===lk.id?Object.assign({},k,V[k.id],lk):Object.assign({},k,V[k.id]))};
+// Ein Raidabend: gleiche Instanz, keine 6 h Pause (geht auch über Mitternacht). Liste ist neueste zuerst.
+const zeitMs=k=>new Date(String(k.start||"").replace(" ","T")).getTime();
+function abende(L){
+  const A=[];for(const k of L){const a=A[A.length-1], l=a&&a[a.length-1];
+    if(l&&(l.instanz||l.zone)===(k.instanz||k.zone)&&zeitMs(l)-zeitMs(k)<216e5)a.push(k);else A.push([k])}
+  return new Map(A.map(a=>[a[0].id,a]));
+}
+// Ausgang eines Bossversuchs; bei Niederlage mit Restleben, wenn das Log es hergibt
+function ausgang(k){
+  if(k.sieg==null)return k.boss?`<span class="tag">läuft</span>`:"";
+  if(k.sieg)return `<span class="tag win">✔ besiegt</span>`;
+  const hp=k.verlauf?.gegner?.hp, l=hp&&hp[hp.length-1], p=l&&k.dauer-l[0]<20?l[1]:null; // nur, wenn bis zuletzt gemessen
+
+  return `<span class="tag wipe">✖ Versuch ${fmt0(k.versuch)}${p!=null&&p>0?` · noch ${fmt0(p*100)} %`:""}</span>`;
+}
+function raidHead(L){
+  const w=L.filter(k=>k.sieg).length, d=String(L[L.length-1].start||"");
+  return `<div class="rh"><b>${esc(L[0].instanz||L[0].zone||"Raid")}</b><span>${d.slice(8,10)}.${d.slice(5,7)}. · ${w} besiegt · ${L.length} Versuch${L.length===1?"":"e"}</span></div>`;
+}
+const KURZ={"Zauberkrit (1 %)":"Krit","Zaubertreffer (1 %)":"Treffer","Mana alle 5 s":"MP5","Krit (1 %)":"Krit","Treffer (1 %)":"Treffer","Angriffskraft":"AP","Beweglichkeit":"Bewegl."};
+function fightList(F,sel){
+  const L=F.filter(k=>nur!=="elite"||k.elite||k.boss), A=nur==="raid"?abende(L):null;
+  return `<div class="seg" data-nur style="margin-bottom:10px">${[["alle","Alle"],["elite","Elite & Bosse"],["raid","Raidbosse"]].map(([k,l])=>`<button class="${nur===k?"on":""}" data-n="${k}">${l}</button>`).join("")}</div>
+  <div class="flist">${L.map((k,i)=>`${A&&A.has(k.id)?raidHead(A.get(k.id)):""}<div class="fitem${sel&&k.id===sel.id?" on":""}" data-id="${k.id}"><div class="t1"><span class="n">${esc(foeName(k))}</span>${nur==="raid"?ausgang(k):badge(k)+(i===0&&F[0]&&k.id===F[0].id?`<span class="tag">${D.laeuft?"läuft":"letzter"}</span>`:"")}</div>
+    <div class="t2"><span><b>${fmt(k.rolle==="heil"?k.hps:k.dps)}</b> ${k.rolle==="heil"?"HPS":"DPS"}</span><span>${zeit(k.dauer)}</span><span class="sz">${esc(SPEZ[k.spez]||"")}</span><span style="margin-left:auto">${esc(String(k.start||"").slice(8,10)+"."+String(k.start||"").slice(5,7)+". "+uhr(k.start))}</span></div>${nur==="raid"&&k.gewichtung?`<div class="t3">${k.gewichtung.werte.slice(0,3).map(g=>`${esc(KURZ[g.stat]||g.stat)} <b>${fmt0(g.anteil)} %</b>`).join(" · ")}</div>`:""}</div>`).join("")||`<div class="empty">${nur==="raid"?"Noch keine Raidbosse im Log.":"Keine Kämpfe."}</div>`}</div>`;
+}
+function fightDetail(k){
+  const v=k.verlauf, M=v?.marken||[], heil=k.rolle==="heil";
+  const top=M.filter(m=>m.art==="krit"||m.art==="treffer").sort((a,b)=>b.wert-a.wert).slice(0,10);
+  const hk=heil&&v?.heilung, peak=v?.ich?Math.max(...smooth(hk||v.ich,5)):null, taken=v?.erlitten?v.erlitten.reduce((a,b)=>a+b,0):null;
+  const K=[];
+  if(heil)K.push([fmt(k.hps),"HPS","big"],[kurz(k.heilung),"Heilung"]);
+  K.push([fmt(k.dps),"DPS",heil?"":"big"],[kurz(k.schaden),"Schaden"]);
+  if(!heil&&k.heilung)K.push([kurz(k.heilung),"Heilung"]);
+  if(peak!=null)K.push([fmt0(peak),hk?"HPS-Spitze (5 s)":"DPS-Spitze (5 s)"]);
+  K.push([zeit(k.dauer),"Dauer"]);
+  if(k.gegner)K.push([kurz(k.gegner.maxHp),"Leben Gegner"]);
+  if(taken!=null)K.push([kurz(taken),"erlitten"]);
+  let h=card("",`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px"><span style="font-size:22px;font-weight:700">${esc(foeName(k))}</span>${badge(k)}${k.boss?ausgang(k):""}${k.spez?`<span class="tag">${esc(SPEZ[k.spez]||k.spez)}</span>`:""}${k.zone?`<span class="tag zone">${esc(k.zone)}</span>`:""}<span class="muted">${esc(k.start)}</span></div>`+kpis(K),"s12 hero");
+  if(v?.ich)h+=card("Kampfverlauf",chart(v,k.dauer,300,heil));
+  // Gewichtung der Werte in genau diesem Kampf
+  if(k.gewichtung){const G=k.gewichtung;
+    h+=card(`Stat-Gewichtung ${k.boss?"bei diesem Boss":"in diesem Kampf"} <span class="sub">Anteil in %, alle Werte zusammen = 100 %</span>`,hbars(G.werte.map(g=>({l:g.stat,h:esc(g.stat),v:g.anteil,t:`<b>${fmt(g.anteil)} %</b> · +${fmt2(g.wert)} ${G.einheit}`})))+`<p class="note">Aus diesem Kampf gemessen: was dir ein Punkt mehr (Krit und Treffer: 1 %) gebracht hätte. Kurze Versuche schwanken stärker.</p>`,"s12");}
+  else if(k.boss&&k.sieg!=null)h+=card("Stat-Gewichtung bei diesem Boss",`<div class="empty">Für diesen Kampf nicht messbar${k.rolle==="tank"?" (Tank-Werte lassen sich aus dem Log nicht ablesen)":" (zu kurz oder zu wenig eigene Zauber und Treffer)"}.</div>`,"s12");
+  const ab=k.auswertung?.faehigkeiten||k.faehigkeiten||[], hl=k.heilungen||[];
+  const abC=card("Fähigkeiten",hbars(ab.slice(0,12).map(f=>({l:f.name,h:sp(f.id,f.name),v:f.schaden,t:fmt0(f.schaden)+(f.krits?` · ${fmt0(f.krits)} Krits`:""),c:f.art==="proc"?PROC_C:null}))),top.length||hl.length?"s7":"s12");
+  const hlC=hl.length?card("Heilung",hbars(hl.map(f=>({l:f.name,h:sp(f.id,f.name),v:f.heilung,t:fmt0(f.heilung)+(f.ueberheilung>=.005?` · ${pct(f.ueberheilung)} zu viel`:""),c:"linear-gradient(90deg,#1fa85a,var(--good))"}))),"s5"):"";
+  const topC=top.length?card("Größte Treffer",`<table><tbody>${top.map(m=>`<tr><td>${sp(m.id,m.name)}</td><td>${m.art==="krit"?'<span class="tag elite">KRIT</span>':""}</td><td class="gold">${fmt0(m.wert)}</td><td class="muted">${fmt(m.t)} s</td></tr>`).join("")}</tbody></table>`,hl.length?"s12":"s5"):"";
+  return h+(heil?hlC.replace("s5","s7")+abC.replace("s7","s5"):abC+hlC)+topC;
+}
+const DOLL_L=[[1,"Kopf"],[2,"Hals"],[3,"Schulter"],[15,"Rücken"],[5,"Brust"],[4,"Hemd"],[19,"Wappenrock"],[9,"Handgelenke"]];
+const DOLL_R=[[10,"Hände"],[6,"Taille"],[7,"Beine"],[8,"Füße"],[11,"Finger"],[12,"Finger"],[13,"Schmuck"],[14,"Schmuck"]];
+const DOLL_B=[[16,"Waffenhand"],[17,"Schildhand"],[18,"Distanz"]];
+const SLOT_PLATZ={1:["Kopf"],2:["Hals"],3:["Schulter"],15:["Rücken"],5:["Brust"],9:["Handgelenke"],10:["Hände"],6:["Taille"],7:["Beine"],8:["Füße"],11:["Finger"],12:["Finger"],13:["Schmuck"],14:["Schmuck"],16:["Waffe"],17:["Schildhand"],18:["Distanz","Relikt"]};
+const QCOL={Quest:"var(--gold)",Hergestellt:"var(--good)","Händler":"var(--blue)",Drop:"#c07cff"};
+const iconUrl=(ic,reg)=>ic?`https://render.worldofwarcraft.com/forever-${reg||"eu"}/icons/56/${ic}.jpg`:"";
+function dollView(S,VL,spec,unit,ref,unten=""){
+  const WAFFEN=["Waffe","Zweihandwaffe","Schildhand","Waffen-Set"], PL={...SLOT_PLATZ,16:["Waffe","Zweihandwaffe","Waffen-Set"],17:["Schildhand","Waffen-Set"]};
+  const eq={};(S.ausruestung||[]).forEach(e=>eq[e.slot]=e);
+  const me=(D.charaktere||[]).find(c=>c.schluessel===(D.spieler||{}).name)||{};
+  const reg=(String(me.arsenalUrl||"").match(/forever\/(\w\w)\//)||[])[1]||"eu", key=spec.key;
+  const val=v=>+plusOf(v,key)||0;
+  const ups=sl=>VL.filter(v=>(PL[sl]||[]).includes(v.platz)&&val(v)>0.05).sort((a,b)=>val(b)-val(a));
+  const best=sl=>{const u=ups(sl).filter(v=>sl!==17||v.platz!=="Waffen-Set");return u.length?val(u[0]):0};
+  const share=p=>ref>0?` <span class="dim" title="gemessen an deinen ${fmt(ref)} ${unit} in diesem Kampf">≈ +${pct(p/ref)}</span>`:"";
+  const slot=([sl,label])=>{
+    const e=eq[sl], p=best(sl);
+    const img=e&&e.icon?`<img src="${iconUrl(e.icon,reg)}" alt="">`:`<span class="ph">${esc(label.slice(0,2))}</span>`;
+    return `<button class="ds${dollSel===sl?" on":""}${p>0?" up":""}${SLOT_PLATZ[sl]?"":" off"}" data-slot="${sl}" title="${esc(label)}${e&&e.name?": "+esc(e.name):""}">${img}${p>0?`<span class="bd">+${fmt(p)}</span>`:""}</button>`;
+  };
+  const row=(v,mx,pl)=>`<div class="ur"${cmpAttr(v,{s:key,plus:val(v),u:unit})}>${v.icon?`<img src="${iconUrl(v.icon,reg)}" alt="">`:`<span class="ph">?</span>`}
+      <div class="ut"><div class="un">${pl?`<span class="dim">${esc(v.platz)}:</span> `:""}${beide(v)}${v.stufe?` <span class="dim">ab ${fmt(v.stufe)}</span>`:""}</div>
+        <div class="us">${quellen(v)}${v.hinweis?` <span class="dim">· ${esc(v.hinweis)}</span>`:""}${v.neuVerzaubern?` <span class="tag" title="Dein jetziges Teil ist verzaubert – das neue danach wieder verzaubern">neu verzaubern</span>`:""}</div></div>
+      <div class="uv"><b class="good">+${fmt2(val(v))}</b><span class="dim">${esc(unit)}</span><div style="font-size:12px">${share(val(v))}</div><div class="ubar"><div style="width:${Math.max(4,val(v)/mx*100)}%"></div></div></div></div>`;
+  // ohne gewählten Platz: das beste Teil je Platz, größtes Plus oben
+  const one=dollSel&&SLOT_PLATZ[dollSel];
+  let list, head;
+  if(one){const cur=eq[dollSel], label=[...DOLL_L,...DOLL_R,...DOLL_B].find(x=>x[0]===dollSel)?.[1]||"";
+    list=ups(dollSel);head=`<b>${esc(label)}</b>${cur?` <span class="dim">· angelegt:</span> ${it(cur.id,cur.name)}`:` <span class="dim">· leer</span>`} <button class="btn ds0" data-slot="0">alle Plätze</button>`}
+  else{const seen={};list=[...VL].filter(v=>val(v)>0.05).sort((a,b)=>val(b)-val(a)).filter(v=>{const p=WAFFEN.includes(v.platz)?"Waffen":v.platz;return !seen[p]&&(seen[p]=1)});head=`<b>Beste Verbesserung je Platz</b>`}
+  const mx=Math.max(0.01,...list.map(val));
+  const fig=me.arsenal&&me.arsenal.bild?`<img class="dfig" src="${esc(me.arsenal.bild)}" alt="">`:`<div class="dnofig">${esc(short((D.spieler||{}).name||""))}</div>`;
+  return `<div class="doll dneu"><div class="dpaper"><div class="dcol">${DOLL_L.map(slot).join("")}</div><div class="dmid">${fig}</div><div class="dcol">${DOLL_R.map(slot).join("")}</div><div class="dbot">${DOLL_B.map(slot).join("")}</div></div>${unten}
+    <div class="dlist"><div class="dh">${head}</div><div class="ugrid">${list.map(v=>row(v,mx,!one)).join("")||`<div class="empty">Kein Upgrade gefunden.</div>`}</div>
+      <p class="note">Plus gegenüber dem angelegten Teil ohne Verzauberung. Zweihandwaffen zählen immer gegen Waffenhand + Schildhand zusammen. Nur Beute der aktuellen Phase. ${unit==="Tank"?"Tank-Wert: 1 = 1 Ausdauer. ":""}Setboni mit festen Werten sind eingerechnet, auch wenn du durch den Tausch einen verlierst. Benutzen- und Zufallseffekte zählen nicht mit.</p></div></div>`;
+}
+
+function itemsFor(k){
+  const VL=vors().liste||[], su=vors().suche, A=specs(), S=D.berater?.statPrio||{};
+  if(!A.length)return card("Item-Empfehlung für diesen Kampf",`<div class="empty">Noch keine Item-Suche. Im Spiel <code>/bisa items</code> eingeben, danach <code>/reload</code>.</div>`);
+  if(!su?.phase)return card("Item-Empfehlung für diesen Kampf",`<div class="empty">Die gespeicherte Item-Suche enthält noch Beute aus späteren Phasen und wird deshalb nicht gezeigt.<br>Im Spiel einmal <code>/reload</code>, kurz auf „Item-Suche fertig“ warten, dann noch einmal <code>/reload</code>.</div>`);
+  const want=specSel||k.spez, s=A.find(x=>x.key===want)||A[0], unit=s.einheit||"DPS";
+  const ref=unit==="HPS"?k.hps:unit==="DPS"?k.dps:null;
+  const seg=`<span class="seg" data-spec>${A.map(x=>`<button class="${x.key===s.key?"on":""}" data-s="${x.key}">${esc(x.name)}${x.key===k.spez?" ●":""}</button>`).join("")}</span>`;
+  const note=[su?.level?`Suche für Stufe ${su.level}`:"",s.gemessen===true?"Gewichte aus deinen Kämpfen gemessen":s.gemessen===false?"Richtwerte (noch zu wenige passende Kämpfe)":""].filter(Boolean).join(" · ");
+  return card(`Item-Upgrades insgesamt <span class="sub">${esc(note)}</span>`,dollView(S,VL,s,unit,ref,KOMPAKT?"":bisFight(k,true)),"s12",seg);
+}
+function kampfPage(){
+  if(KOMPAKT)nur="alle";
+  const F=fights();
+  if(!F.length&&nur==="raid")return `<div class="rgrid"><div class="card rside">${fightList(F)}</div><div></div></div>`;
+  if(!F.length)return `<div class="empty">Noch keine Kämpfe. Im Spiel <code>/combatlog</code> eingeben und kämpfen.</div>`;
+  const k=F.find(x=>x.id===fightSel)||F[0];
+  if(KOMPAKT)return `<div class="grid">${fightDetail(k)}${itemsFor(k)}</div>`;
+  return `<div class="rgrid"><div class="card rside">${fightList(F,k)}</div><div class="grid">${fightDetail(k)}${itemsFor(k)}${specs().length&&vors().suche?.phase?"":bisFight(k)}</div></div>`;
+}
+
+/* ---------- Setboni ---------- */
+// Texte, Stückzahlen und feste Werte liest das Addon aus den Tooltips des Spiels
+const setInfo=id=>(D.setBoni||{})[id];
+const vekSum=(v,w)=>{let s=0;for(const q in v||{})s+=v[q]*(w?.[q]||0);return s};
+const setWert=(id,n,w)=>(setInfo(id)?.boni||[]).reduce((s,b)=>s+(b.werte&&b.n<=n?vekSum(b.werte,w):0),0);
+const setTag=e=>[e.satz,e.zweit?.satz].filter((x,i,a)=>x&&setInfo(x)&&a.indexOf(x)===i).map(x=>` <span class="tag" title="${esc(setInfo(x).name+"\n"+setInfo(x).boni.map(b=>`(${b.n}) ${b.text}`).join("\n"))}">Set</span>`).join("");
+// Beste Zusammenstellung aller Plätze: Einzelwerte + Setboni. Rechnet genau, nicht nur ein Set nach dem anderen.
+function bestKombi(pool,w){
+  const dps=p=>p==="Schildhand"?w.nebenDps:p==="Distanz"||p==="Relikt"?w.fernDps:w.waffenDps, P={};
+  for(const e of pool){const x=vekSum({...e.werte,dps:0},w)+(e.werte?.dps||0)*(dps(e.platz)||0);if(x>0||e.satz)(P[e.platz]=P[e.platz]||[]).push({...e,wert:x})}
+  for(const p in P)P[p].sort((a,b)=>b.wert-a.wert||a.id-b.id);
+  // je Platz genügen: die besten n ohne gesuchtes Set + die besten n aus jedem gesuchten Set
+  const wahl=(p,K,n)=>{const c={},o=[];for(const e of P[p]||[]){const k=K.includes(e.satz)?e.satz:"";c[k]=(c[k]||0)+1;if(c[k]<=n)o.push(e)}return o};
+  const gruppen=K=>{
+    const G=[];
+    for(const p of ["Kopf","Hals","Schulter","Rücken","Brust","Handgelenke","Hände","Taille","Beine","Füße","Distanz","Relikt"]){const o=wahl(p,K,1).map(e=>[e]);if(o.length)G.push(o)}
+    for(const p of ["Finger","Schmuck"]){const L=wahl(p,K,2),o=[];L.forEach((a,i)=>L.slice(i+1).forEach(b=>{if(a.id!==b.id)o.push([a,b])}));if(o.length)G.push(o);else if(L.length)G.push([[L[0]]])}
+    const h=wahl("Waffenhand",K,2),n=wahl("Schildhand",K,2),o=wahl("Zweihandwaffe",K,1).map(e=>[e]);
+    for(const a of h)for(const b of n)if(a.id!==b.id)o.push([a,b]);
+    if(!n.length||!h.length)for(const a of [...h,...n])o.push([a]);
+    if(o.length)G.push(o);
+    // gleiche Sets, weniger Wert: nie besser
+    return G.map(g=>{const m=new Map();for(const x of g){const q=x.map(e=>K.includes(e.satz)?e.satz:"").sort().join(),v=x.reduce((s,e)=>s+e.wert,0),y=m.get(q);if(!y||v>y[0])m.set(q,[v,x])}return [...m.values()].map(y=>y[1])})};
+  // unten: so viel ist schon sicher – Zwischenstände, die das nicht mehr erreichen können, fallen weg
+  const loese=(K,unten=0)=>{
+    const G0=gruppen(K), rest=[0];for(let i=G0.length-1;i>=0;i--)rest.unshift(rest[0]+Math.max(...G0[i].map(o=>o.reduce((s,e)=>s+e.wert,0))));
+    const mx=K.map(k=>Math.max(...setInfo(k).boni.filter(b=>b.werte).map(b=>b.n)));
+    let Z=new Map([[K.map(()=>0).join(),{x:0,t:[],n:K.map(()=>0)}]]);
+    G0.forEach((G,g)=>{const N=new Map(), r=2*(G0.length-g-1);
+      for(const z of Z.values())for(const o of G){
+        const n=z.n.slice();let x=z.x;for(const e of o){x+=e.wert;const i=K.indexOf(e.satz);if(i>=0&&n[i]<mx[i])n[i]++}
+        const q=n.join(),a=N.get(q);if(a&&x<=a.x)continue;
+        if(unten&&x+rest[g+1]+K.reduce((s,k,i)=>s+setWert(k,n[i]+r,w),0)<unten-1e-6)continue;
+        N.set(q,{x,n,t:[z.t,o]})}
+      Z=N});
+    let best=null;for(const z of Z.values()){const x=z.x+K.reduce((s,k,i)=>s+setWert(k,z.n[i],w),0);if(!best||x>best.x+1e-9)best={x,t:z.t}}
+    const T=[];for(let t=best?.t;t&&t.length;t=t[0])T.push(...t[1]);
+    return {x:best?.x||0,T}};
+  const zahl=T=>{const c={};for(const e of T)if(e.satz&&setInfo(e.satz))c[e.satz]=(c[e.satz]||0)+1;return c};
+  // Ausgangspunkt: überall das beste Einzelteil, samt Boni, die dabei zufällig zusammenkommen
+  const E=loese([]), basis=E.x+Object.entries(zahl(E.T)).reduce((s,[k,n])=>s+setWert(k,n,w),0);
+  // nur Sets, die schon allein mehr bringen, können in der besten Zusammenstellung stehen
+  const K=[...new Set(pool.map(e=>e.satz).filter(k=>k&&setInfo(k)&&setWert(k,99,w)>0))].map(k=>[k,loese([k]).x-E.x,k]).filter(x=>x[1]>1e-6).sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>x[0]);
+  const B=K.length?loese(K,Math.max(...K.map(k=>loese([k]).x))):E, c=zahl(B.T);
+  const x=B.T.reduce((s,e)=>s+e.wert,0)+Object.entries(c).reduce((s,[k,n])=>s+setWert(k,n,w),0);
+  return {wert:x,basis,plus:x-basis,teile:B.T,einzel:new Set(E.T.map(e=>e.id)),sets:Object.entries(c).map(([k,n])=>({k,n,boni:setInfo(k).boni.filter(b=>b.n<=n)})).filter(s=>s.boni.length)};
+}
+// die Seite zeichnet sich oft neu: gleiche Eingaben nicht noch einmal rechnen
+const kombiMem=new Map();
+function kombi(pool,w){
+  const q=JSON.stringify([w,pool.length,pool.reduce((s,e)=>(s*31+e.id)%1e9,7),Object.values(D.setBoni||{}).map(x=>x.boni.map(b=>b.n))]);
+  if(!kombiMem.has(q)){if(kombiMem.size>40)kombiMem.clear();kombiMem.set(q,bestKombi(pool,w))}
+  return kombiMem.get(q);
+}
+function kombiHtml(pool,w,unit,ctx){
+  if(!D.setBoni||!pool.some(e=>e.satz))return `<div class="kombi"><b>Setboni</b><div class="muted">Kommen mit der nächsten Item-Suche (startet im Spiel von selbst, danach <code>/reload</code>).</div></div>`;
+  const b=kombi(pool,w), own=ownIds();
+  const setz=b.sets.map(s=>`<div class="ks"><b>${esc(setInfo(s.k).name)}</b> <span class="dim">${s.n} Teile</span>${s.boni.map(x=>`<div class="us">(${x.n}${x.geraten?"?":""}) ${esc(x.text)} ${x.werte&&vekSum(x.werte,w)>0.005?`<b class="good">+${fmt2(vekSum(x.werte,w))} ${esc(unit)}</b>`:`<span class="dim">ohne Zahl</span>`}</div>`).join("")}</div>`).join("");
+  if(b.plus<0.05)return `<div class="kombi"><b>Beste Kombination mit Setboni</b><div class="muted">Kein Set lohnt sich extra: Die besten Einzelteile sind zusammen am stärksten.</div>${setz?`<div class="us" style="margin-top:4px">Dabei kommt trotzdem zusammen:</div>${setz}`:""}</div>`;
+  const an=b.teile.filter(e=>!b.einzel.has(e.id)).sort((x,y)=>PLACES.indexOf(x.platz)-PLACES.indexOf(y.platz));
+  return `<div class="kombi"><b>Beste Kombination mit Setboni</b> <b class="good">+${fmt2(b.plus)} ${esc(unit)}</b><div class="muted">gegenüber den besten Einzelteilen. Nimm dafür statt Platz 1:</div>
+    <div class="kg">${an.map(e=>`<div class="kz"${cmpAttr(e,ctx)}><span class="dim">${esc(e.platz)}</span><span style="--q:${QUAL[e.qualitaet]||"var(--text)"}">${it(e.id,e.name)}${own.has(e.id)?` <span class="tag have">trägst du</span>`:""}</span></div>`).join("")}</div>${setz}</div>`;
+}
+
+/* ---------- Tooltip: Unterschied zum angelegten Teil ---------- */
+const CLAB={str:"Stärke",agi:"Beweglichkeit",sta:"Ausdauer",int:"Intelligenz",spi:"Willenskraft",ap:"Angriffskraft",rap:"Distanz-Angriffskraft",feral:"Angriffskraft (Tiergestalt)",kritProzent:"% Krit",trefferProzent:"% Treffer",armor:"Rüstung",def:"Verteidigung",dodge:"% Ausweichen",parry:"% Parieren",block:"% Blocken",blockWert:"Blockwert",mp5:"Mana alle 5 s",heal:"Heilung",sp:"Zauberschaden",nat:"Naturschaden",arc:"Arkanschaden",fire:"Feuerschaden",frost:"Frostschaden",shadow:"Schattenschaden",holy:"Heiligschaden",krit:"% Zauberkrit",hit:"% Zaubertreffer",dps:"Waffen-DPS"};
+// Rohwerte der Item-Suche -> Schlüssel der Gewichte (wie I.Vector im Addon)
+const RAWK={crit:"kritProzent",hit:"trefferProzent",spdmg:"sp",scrit:"krit",shit:"hit"};
+const vekRoh=r=>{const t={};for(const q in r)if(q!=="heal")t[RAWK[q]||q]=r[q];const h=(r.heal||0)+(r.spdmg||0);if(h)t.heal=h;return t};
+function vekOf(id){
+  for(const b of Object.values(D.bisListen||{}))for(const e of (Array.isArray(b.pool)?b.pool:[]))if(e.id===id&&e.werte)return e.werte;
+  const v=(vors().liste||[]).find(e=>e.id===id&&e.werte&&!e.zweit);
+  if(v)return vekRoh(v.werte);
+  const w=Object.values(D.angelegt||{}).find(e=>e.id===id);
+  return w?w.werte:null;
+}
+function satzOf(id){
+  for(const b of Object.values(D.bisListen||{}))for(const e of [...(Array.isArray(b.pool)?b.pool:[]),...(Array.isArray(b.liste)?b.liste:[])]){if(e.id===id)return e.satz;if(e.zweit?.id===id)return e.zweit.satz}
+  for(const v of vors().liste||[]){if(v.id===id)return v.satz;if(v.zweit?.id===id)return v.zweit.satz}
+  return Object.values(D.angelegt||{}).find(e=>e.id===id)?.satz;
+}
+// Boni, die beim Tausch dazukommen (neu) oder wegfallen
+function setWechsel(W,sl,ids){
+  const c={},d={};for(const e of Object.values(W))if(e.satz)c[e.satz]=(c[e.satz]||0)+1;
+  for(const s of sl){const k=W[s]?.satz;if(k)d[k]=(d[k]||0)-1}
+  for(const i of ids){const k=satzOf(i);if(k)d[k]=(d[k]||0)+1}
+  const o=[];
+  for(const k in d){const a=c[k]||0,b=a+d[k];for(const x of setInfo(k)?.boni||[])if((x.n<=a)!==(x.n<=b))o.push({...x,neu:x.n<=b,name:setInfo(k).name})}
+  return o.sort((x,y)=>x.neu-y.neu||x.n-y.n);
+}
+const CSLOT={Kopf:[1],Hals:[2],Schulter:[3],"Rücken":[15],Brust:[5],Handgelenke:[9],"Hände":[10],Taille:[6],Beine:[7],"Füße":[8],Finger:[11,12],Schmuck:[13,14],Waffe:[16],Waffenhand:[16],Schildhand:[17],Distanz:[18],Relikt:[18]};
+const BEIDH=["Zweihandwaffe","Waffen gesamt","Waffen-Set"];
+const cmpAttr=(e,o)=>` data-cmp="${esc(JSON.stringify({i:e.zweit?[e.id,e.zweit.id]:[e.id],p:e.platz,...o}))}"`;
+// c = {i:[Item-IDs], p:Platz, s:Skillung, k:Kampf, b:BiS-Liste, plus, u}
+function cmpHtml(c){
+  const W=D.angelegt, L=Object.values(D.bisListen||{}), own=ownIds();
+  if(c.i.every(x=>own.has(x)))return `<div class="muted">Das trägst du gerade.</div>`;
+  const b=c.b?(D.bisListen||{})[c.b]:L.filter(x=>x.spez===c.s&&x.gewichte&&x.klasse===D.berater?.klasse).sort((x,y)=>(y.level||0)-(x.level||0)||(y.t||0)-(x.t||0))[0];
+  if(b&&b.klasse!==D.berater?.klasse)return "";
+  const k=c.k!=null?[...(D.kaempfe||[]),...(D.eliteKaempfe||[]),...(D.raidBosse||[]),D.letzterKampf].find(x=>x&&x.id===c.k):null;
+  const w=b?.gewichte?{...b.gewichte,...(k?.gewichtung?.roh||{})}:null, unit=c.u||b?.einheit||"";
+  const sum=(v,sl)=>{let s=0;for(const q in v||{})s+=v[q]*((q==="dps"?(sl===17?w?.nebenDps:sl===18?w?.fernDps:w?.waffenDps):w?.[q])||0);return s};
+  const sn=(x,f)=>`${x>0?"+":x<0?"−":"±"}${f(Math.abs(x))}`;
+  const kopf=(x,g)=>`<div class="ch"><span>gegen ${g}</span>${x==null?"":`<b class="${x>0.05?"good":x<-0.05?"bad":"muted"}">${sn(x,fmt2)} ${esc(unit)}</b>`}</div>`;
+  if(!W)return c.plus!=null?kopf(c.plus,"dein angelegtes Teil")+`<div class="muted">Die einzelnen Werte kommen mit dem nächsten <code>/reload</code>.</div>`:`<div class="muted">Vergleich mit deinem Teil: einmal <code>/reload</code> im Spiel.</div>`;
+  const zwei=W[16]?.ort==="INVTYPE_2HWEAPON", beide=BEIDH.includes(c.p);
+  let sl=beide?[16,17]:CSLOT[c.p];
+  if(!sl)return "";
+  if(!beide&&zwei&&(sl[0]===16||sl[0]===17))return `<div class="muted">Du trägst eine Zweihandwaffe. Einzeln nicht vergleichbar, nur als Paar mit der anderen Hand.</div>`;
+  const neu=c.i.map(vekOf);
+  const setPlus=s=>setWechsel(W,s,c.i).reduce((a,x)=>a+(x.neu?1:-1)*vekSum(x.werte,w),0);
+  if(sl.length>1&&!beide){const verl=s=>sum(W[s]?.werte,s)-setPlus([s]);sl=[w&&verl(sl[1])<verl(sl[0])?sl[1]:sl[0]]}
+  // Einhandwaffe bei zwei Waffen: dorthin, wo sie mehr bringt
+  if(sl[0]===16&&!beide&&c.p!=="Schildhand"&&w&&/^INVTYPE_WEAPON/.test(W[17]?.ort||"")&&neu[0]&&sum(neu[0],17)-sum(W[17].werte,17)+setPlus([17])>sum(neu[0],16)-sum(W[16]?.werte,16)+setPlus([16])&&(vors().liste||[]).some(v=>v.id===c.i[0]&&v.ort==="INVTYPE_WEAPON"))sl=[17];
+  const alt=sl.map(s=>W[s]).filter(Boolean), g=alt.length?alt.map(e=>`<span class="cn">${esc(e.name||"")}</span>`).join(" + "):"leeren Platz";
+  if(neu.some(x=>!x))return kopf(c.plus,g)+`<div class="muted">Einzelne Werte dieses Items fehlen noch.</div>`;
+  const d={};
+  neu.forEach(v=>{for(const q in v)d[q]=(d[q]||0)+v[q]});
+  alt.forEach(e=>{for(const q in e.werte||{})d[q]=(d[q]||0)-e.werte[q]});
+  const SW=setWechsel(W,sl,c.i);
+  for(const x of SW)for(const q in x.werte||{})d[q]=(d[q]||0)+(x.neu?1:-1)*x.werte[q];
+  let plus=c.plus;
+  if(plus==null&&w){plus=0;neu.forEach((v,i)=>plus+=sum(v,neu.length>1?(i?17:16):sl[0]));sl.forEach(s=>{if(W[s])plus-=sum(W[s].werte,s)});plus+=setPlus(sl)}
+  const ge=q=>w?Math.abs(d[q]*((q==="dps"?w.waffenDps:w[q])||0)):0;
+  const R=Object.keys(d).filter(q=>Math.abs(d[q])>=0.05&&CLAB[q]).sort((x,y)=>ge(y)-ge(x)||x.localeCompare(y));
+  return kopf(plus,g)+(R.length?`<div class="cg">${R.map(q=>`<b class="${d[q]>0?"good":"bad"}">${sn(d[q],fmt)}</b><span${w&&ge(q)<0.005?' class="dim"':""}>${CLAB[q]}</span>`).join("")}</div>`:`<div class="muted">Gleiche Werte.</div>`)+SW.map(x=>`<div class="cs ${x.neu?"good":"bad"}">${x.neu?"Neuer":"Verlorener"} Setbonus (${x.n}): ${esc(x.text)}${x.werte?"":` <span class="dim">(ohne Zahl)</span>`}</div>`).join("");
+}
+// eigenes Kästchen am Wowhead-Tooltip (oder an der Maus, wenn Wowhead nicht lädt)
+let cmpBox=null,cmpEl=null,cmpXY=[0,0];
+function cmpPlace(){
+  if(!cmpEl||!cmpBox)return;
+  if(!cmpEl.isConnected){cmpHide();return}
+  const wh=[...document.querySelectorAll(".wowhead-tooltip")].map(e=>[e,e.getBoundingClientRect()]).find(([e,r])=>r.width>60&&r.height>20&&getComputedStyle(e).visibility!=="hidden");
+  const bw=cmpBox.offsetWidth,bh=cmpBox.offsetHeight,H=innerHeight,B=innerWidth;let x,y;
+  if(wh){const r=wh[1];x=r.left;y=r.bottom+6;
+    if(y+bh>H-4)y=r.top-bh-6;
+    if(y<4){y=Math.max(4,Math.min(r.top,H-bh-4));x=r.right+6;if(x+bw>B-4)x=r.left-bw-6}
+  }else{x=cmpXY[0]+16;y=cmpXY[1]+16;if(y+bh>H-4)y=cmpXY[1]-bh-12}
+  cmpBox.style.left=Math.max(4,Math.min(x,B-bw-4))+"px";cmpBox.style.top=Math.max(4,y)+"px";
+  requestAnimationFrame(cmpPlace);
+}
+function cmpHide(){cmpEl=null;if(cmpBox)cmpBox.style.display="none"}
+document.addEventListener("mouseover",e=>{
+  const a=e.target.closest&&e.target.closest("a.wh"), r=a&&a.closest("[data-cmp]");
+  if(!r){cmpHide();return}
+  if(cmpEl===a)return;
+  let h="";try{h=cmpHtml(JSON.parse(r.dataset.cmp))}catch(x){console.error(x)}
+  if(!h){cmpHide();return}
+  if(!cmpBox){cmpBox=document.createElement("div");cmpBox.id="cmp";document.body.appendChild(cmpBox)}
+  cmpBox.innerHTML=h;cmpBox.style.display="block";cmpXY=[e.clientX,e.clientY];
+  const lief=cmpEl;cmpEl=a;if(!lief)cmpPlace();
+});
+document.addEventListener("mousemove",e=>{cmpXY=[e.clientX,e.clientY]},{passive:true});
+document.documentElement.addEventListener("mouseleave",cmpHide);
+
+/* ---------- Seite BiS-Liste ---------- */
+const PLACES=["Kopf","Hals","Schulter","Rücken","Brust","Handgelenke","Hände","Taille","Beine","Füße","Finger","Schmuck","Waffen gesamt","Zweihandwaffe","Waffenhand","Schildhand","Distanz","Relikt"];
+const QUAL={1:"#fff",2:"#1eff00",3:"#4a9bff",4:"#b65cff",5:"#ff8000"};
+const quelle=v=>`<span style="color:${QCOL[v.quelle]||"inherit"}">${esc(v.quelle||"")}</span>${v.text?": "+esc(v.text):""}${v.gebiet?` <span class="dim">· ${esc(v.gebiet)}</span>`:""}`;
+// Waffen-Paare: Waffenhand und Schildhand stehen in einer Zeile
+const beide=v=>it(v.id,v.name)+(v.zweit?` <span class="dim">+</span> ${it(v.zweit.id,v.zweit.name)}`:"");
+const quellen=v=>quelle(v)+(v.zweit?` <span class="dim">+</span> ${quelle(v.zweit)}`:"");
+// eine Zeile der BiS-Liste
+const bisRow=(e,own,mx,tag="",c={})=>`<div class="br${e.rang===1?" top":""}"${cmpAttr(e,c)}><span class="rk">${e.rang}</span><div class="ut"><div class="un" style="--q:${QUAL[e.qualitaet]||"var(--text)"}">${beide(e)}${own.has(e.id)&&(!e.zweit||own.has(e.zweit.id))?` <span class="tag have">trägst du</span>`:""}${setTag(e)}${tag}</div><div class="us">${quellen(e)}${e.stufe?` <span class="dim">· ab ${fmt0(e.stufe)}</span>`:""}${e.hinweis?` <span class="dim">· ${esc(e.hinweis)}</span>`:""}</div></div><div class="uv"><b>${fmt(e.wert)}</b><div class="ubar"><div style="width:${Math.max(4,e.wert/mx*100)}%"></div></div></div></div>`;
+const ownIds=()=>new Set((D.berater?.statPrio?.ausruestung||[]).map(e=>e.id));
+// Vorrat mit einer Gewichtung bewerten -> {platz:[beste zuerst]}
+function rankPool(pool,w,n){
+  const dps=p=>p==="Schildhand"?w.nebenDps:p==="Distanz"||p==="Relikt"?w.fernDps:w.waffenDps;
+  const by={};
+  for(const e of pool){let s=0;for(const q in e.werte)s+=e.werte[q]*((q==="dps"?dps(e.platz):w[q])||0);if(s>0)(by[e.platz]=by[e.platz]||[]).push({...e,wert:s})}
+  for(const p in by)by[p].sort((a,b)=>b.wert-a.wert||a.id-b.id);
+  // Zweihand gegen Waffenhand + Schildhand zusammen
+  let best=null;for(const a of (by.Waffenhand||[]).slice(0,3))for(const b of (by.Schildhand||[]).slice(0,3))if(a.id!==b.id&&(!best||a.wert+b.wert>best.wert))best={...a,zweit:b,wert:a.wert+b.wert,stufe:Math.max(a.stufe||0,b.stufe||0)};
+  const g=[(by.Zweihandwaffe||[])[0],best].filter(Boolean).map(e=>({...e,platz:"Waffen gesamt"})).sort((a,b)=>b.wert-a.wert);
+  if(g.length)by["Waffen gesamt"]=g;
+  for(const p in by)by[p]=by[p].slice(0,n).map((e,i)=>({...e,rang:i+1}));
+  return by;
+}
+// BiS-Liste für genau diesen Kampf: gleiche Items, aber mit der Gewichtung dieses Kampfs
+// klein = Kacheln unter dem Charakter: je Platz das beste Item, auf Wunsch die besten drei
+let bisDrei=localGet("bisDrei")==="1";
+function bisFight(k,klein){
+  const T=`BiS-Liste für diesen Kampf`, leer=x=>klein?`<div class="dbis"><h4>${T}</h4><div class="muted">${x}</div></div>`:card(T,`<div class="empty">${x}</div>`);
+  const L=Object.values(D.bisListen||{}).filter(b=>b.spez===k.spez&&b.klasse===D.berater?.klasse).sort((a,b)=>(b.level||0)-(a.level||0)||(b.t||0)-(a.t||0)), b=L.find(x=>x.phase&&Array.isArray(x.pool)&&x.pool.length);
+  if(!b)return leer(`Dafür fehlt noch die neue Item-Suche. Im Spiel warten, bis „BiS-Listen fertig“ im Chat steht, dann <code>/reload</code>.`);
+  if(!k.gewichtung)return leer(k.rolle==="tank"?`Tank-Werte lassen sich aus dem Log nicht messen – hier gilt die Liste unter „BiS gesamt“.`:`Der Kampf war zu kurz für eine eigene Gewichtung – hier gilt die Liste unter „BiS gesamt“.`);
+  const A=rankPool(b.pool,{...b.gewichte,...k.gewichtung.roh},3), G=rankPool(b.pool,b.gewichte,1), own=ownIds();
+  const gl=(a,c)=>c&&a.id===c.id&&(a.zweit?.id||0)===(c.zweit?.id||0);
+  let anders=0;
+  const cards=PLACES.filter(p=>A[p]).map(p=>{const neu=!gl(A[p][0],(G[p]||[])[0]);if(neu)anders++;
+    return `<div class="bp"><div class="bh">${p}</div>${A[p].slice(0,klein&&!bisDrei?1:3).map(e=>bisRow(e,own,A[p][0].wert||1,e.rang===1&&neu?` <span class="tag win" title="In der Gesamtliste liegt hier ein anderes Item vorn">${klein?"nur hier":"nur hier Platz 1"}</span>`:"",{s:k.spez,k:k.id})).join("")}</div>`}).join("");
+  const kopf=kombiHtml(b.pool,{...b.gewichte,...k.gewichtung.roh},k.gewichtung.einheit,{s:k.spez,k:k.id});
+  if(klein)return `<div class="dbis"><h4>${T}<button class="btn" data-drei>${bisDrei?"nur Platz 1":"Platz 1–3"}</button></h4><p class="note">${esc(b.spezName)}, bewertet mit der Gewichtung aus diesem Kampf.${anders?` „Nur hier“: sonst liegt ein anderes Item vorn (${anders}×).`:""}</p>${kopf}<div class="dgrid">${cards}</div></div>`;
+  return card(`${T} <span class="sub">${esc(foeName(k))} · ${esc(b.spezName)} · Stufe ${fmt0(b.level)}</span>`,`${kopf}<div class="bgrid">${cards}</div><p class="note">Bewertet mit der Stat-Gewichtung aus diesem Kampf. ${anders?`Bei ${anders} ${anders===1?"Platz":"Plätzen"} liegt ein anderes Item vorn als unter „BiS gesamt“.`:"Auf jedem Platz liegt dasselbe Item vorn wie unter „BiS gesamt“."} Die Rangliste gilt je Einzelteil. Nur Beute der aktuellen Phase; Benutzen- und Zufallseffekte zählen nicht mit.</p>`);
+}
+function bisPage(){
+  const B=D.bisListen||{}, keys=Object.keys(B).filter(k=>Array.isArray(B[k].liste)&&B[k].phase).sort((a,b)=>(B[b].t||0)-(B[a].t||0));
+  const how=`Neue Liste: im Spiel <code>/bisa</code> → „BiS-Listen“, Klasse, Skillung und Stufe wählen, „Liste erstellen“, danach <code>/reload</code>.`;
+  if(!keys.length)return `<div class="empty">Noch keine BiS-Liste.<br>${how}</div>`;
+  const key=keys.includes(bisSel)?bisSel:keys[0], b=B[key];
+  const own=ownIds();
+  const by={};for(const e of b.liste)(by[e.platz]=by[e.platz]||[]).push(e);
+  const chips=keys.map(k=>`<button class="chip${k===key?" on":""}" data-bis="${esc(k)}" style="--cc:${CLASS_C[B[k].klasse]||"var(--gold)"}">${esc(B[k].klasseName)} · ${esc(B[k].spezName)} · ${fmt0(B[k].level)}</button>`).join("");
+  const cards=PLACES.filter(p=>by[p]).map(p=>{const L=by[p].sort((x,y)=>x.rang-y.rang), mx=L[0].wert||1;
+    return `<div class="bp"><div class="bh">${p}</div>${L.map(e=>bisRow(e,own,mx,"",{b:key})).join("")}</div>`}).join("");
+  return `<div class="chips" style="margin-bottom:16px">${chips}</div>`+card(`${esc(b.klasseName)} – ${esc(b.spezName)}, Stufe ${fmt0(b.level)} <span class="sub">Wertung in ${esc(b.einheit)} · ${b.gemessen?"Gewichte aus deinen Kämpfen":"Richtwerte"}</span>`,`${Array.isArray(b.pool)&&b.pool.length&&b.gewichte&&b.klasse===D.berater?.klasse?kombiHtml(b.pool,b.gewichte,EINHEIT[b.rolle]||"",{b:key}):""}<div class="bgrid">${cards}</div><p class="note">Gilt über alle deine Kämpfe; die Liste für einen einzelnen Kampf steht unter „Kampf“. Nur Beute der aktuellen Phase. „Waffen gesamt“ stellt die beste Zweihandwaffe gegen Waffenhand + Schildhand zusammen. Die Rangliste gilt je Einzelteil. Nicht bewertet: Benutzen- und Zufallseffekte. ${how}</p>`);
+}
+
+/* ---------- Zeichnen ---------- */
+function draw(){
+  const m=document.getElementById("main"), N=document.getElementById("tabs");
+  N.innerHTML=[["kampf","Kampf"],["bis","BiS gesamt"]].map(([k,l])=>`<button class="${k===tab?"on":""}" data-k="${k}">${l}</button>`).join("");
+  N.querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;localSet("seite",tab);draw();scrollTo({top:0})});
+  if(!D||!D.gesamt){m.innerHTML=`<div class="empty">Noch keine Daten. Im Spiel <code>/combatlog</code> eingeben und kämpfen.</div>`;return}
+  for(const k in CH)delete CH[k];
+  const y=scrollY, fl=document.querySelector(".rside")?.scrollTop||0;
+  m.innerHTML=tab==="bis"&&!KOMPAKT?bisPage():kampfPage();
+  scrollTo({top:y});const fs=document.querySelector(".rside");if(fs)fs.scrollTop=fl;
+  renderCharts();whRefresh();
+  const on=(q,f)=>m.querySelectorAll(q).forEach(x=>x.onclick=e=>{if(!e.target.closest("a")){f(x);draw()}});
+  on("[data-nur] button",x=>{nur=x.dataset.n;localSet("nur",nur);fightSel=null;specSel=null;dollSel=null});
+  on(".fitem",x=>{fightSel=+x.dataset.id===(fights()[0]||{}).id?null:+x.dataset.id;specSel=null;dollSel=null});
+  on("[data-spec] button",x=>{specSel=x.dataset.s;dollSel=null});
+  on("[data-slot]",x=>{dollSel=+x.dataset.slot||null});
+  on("[data-drei]",()=>{bisDrei=!bisDrei;localSet("bisDrei",bisDrei?"1":"0")});
+  on("[data-bis]",x=>{bisSel=x.dataset.bis;localSet("bis",bisSel)});
+}
+// Meldung des automatischen Updates
+async function updatePoll(){
+  try{const u=await (await fetch("/api/update",{cache:"no-store"})).json();
+    let b=document.getElementById("upd");
+    if(u.text){if(!b){b=document.createElement("div");b.id="upd";document.querySelector("header").after(b)}b.className=u.art;b.textContent=u.text}
+    else if(b)b.remove();
+    const s=document.querySelector(".brand small");if(s)s.title="Version "+u.version;
+  }catch(e){}
+  setTimeout(updatePoll,60000);
+}
+updatePoll();
+let lastText="";
+async function poll(){
+  const st=document.getElementById("status");
+  try{
+    const r=await fetch("/api/data",{cache:"no-store"});const t=await r.text();
+    if(t!==lastText){lastText=t;J=JSON.parse(t);D=pickChar(J);charMenu();draw()}
+    st.innerHTML=`<span class="dot ${D&&D.laeuft?"fight":"live"}"></span>${D&&D.laeuft?"Kampf läuft":"live"} · ${esc(String(D?.erzeugtUtc||"").slice(11,16))} UTC`;
+  }catch(e){st.innerHTML=`<span class="dot"></span>keine Verbindung zum Tool`}
+  setTimeout(poll,2000);
+}
+if(KOMPAKT)document.body.classList.add("kompakt");
+poll();
+</script>
+</body>
+</html>

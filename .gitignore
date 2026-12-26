@@ -1,0 +1,8 @@
+target/
+gen/
+daten/
+.cargo/
+*.exe
+*.key
+.env
+Kampfbuch-Tool/release/

@@ -1,0 +1,22 @@
+## Interface: 16001
+## Title: BiS Analytics |cffffd67a- Kampf-Auswertung und beste Items|r
+## Notes: Wertet deine Kämpfe aus und zeigt die besten Items für jede Klasse und Skillung. Volle Zahlen über das Kampflog und das Windows-Tool (danach /reload). /bisa
+## Author: dandulox
+## Version: 1.2.1
+## SavedVariables: BiSAnalyticsDB
+## OptionalDeps: WieDollHaut, QuestieDB, Polestar, AtlasLootContinued
+## IconTexture: Interface\Icons\Ability_Druid_Rake
+
+Core\Init.lua
+UI\Kit.lua
+Core\Stats.lua
+Core\Live.lua
+Core\Log.lua
+Sync\Auswertung.lua
+Core\Data.lua
+Core\Specs.lua
+Core\Items.lua
+Core\ItemData.lua
+UI\Main.lua
+UI\Items.lua
+UI\Minimap.lua

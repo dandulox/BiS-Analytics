@@ -1,0 +1,6 @@
+target
+app
+daten
+deploy
+*.exe
+*.cmd
